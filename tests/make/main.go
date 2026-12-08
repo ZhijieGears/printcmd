@@ -104,14 +104,14 @@ func labelCases() []obj {
 	text := func(x, y int, s string, h int, more ...any) obj {
 		o := obj{"type": "text", "x": x, "y": y, "text": s, "height": h}
 		for k := 0; k+1 < len(more); k += 2 {
-			o[more[k].(string)] = more[k+1]
+			o[fmt.Sprint(more[k])] = more[k+1]
 		}
 		return o
 	}
 	el := func(kind string, x, y int, more ...any) obj {
 		o := obj{"type": kind, "x": x, "y": y}
 		for k := 0; k+1 < len(more); k += 2 {
-			o[more[k].(string)] = more[k+1]
+			o[fmt.Sprint(more[k])] = more[k+1]
 		}
 		return o
 	}
@@ -180,7 +180,8 @@ func labelCases() []obj {
 				el("line", 300, 100, "x2", 20, "y2", 100, "thickness", 3),
 				el("line", 20, 150, "x2", 120, "y2", 250, "thickness", 2),
 				el("line", 20, 250, "x2", 120, "y2", 150),
-				el("ellipse", 200, 150, "width", 120, "height", 80, "thickness", 2)}},
+				el("ellipse", 200, 150, "width", 120, "height", 80, "thickness", 2),
+			}},
 			zpl(400, 300, "M", "^FO5,5^GB390,290,4,B,0^FS\n^FO10,10^GB50,20,20,B,0^FS\n^FO20,100^GB280,3,3,B,0^FS\n"+
 				"^FO20,150^GD100,100,2,B,L^FS\n^FO20,150^GD100,100,1,B,R^FS\n^FO200,150^GE120,80,2,B^FS\n", 3)),
 		ok("zpl: a 9 by 2 image as ^GF hexadecimal rows, dark pixels set", zplGuide+"215", obj{"language": "zpl", "media": "continuous"}, "label",
@@ -219,7 +220,8 @@ func labelCases() []obj {
 				el("barcode", 10, 300, "symbology", "itf", "data", "1234", "height", 60, "ratio", 2.5)),
 			tspl(800, 600, "GAP 24 dot,0 dot", "UTF-8", []string{
 				`BARCODE 10,10,"128",60,2,0,2,2,"ABC-123"`, `BARCODE 10,100,"39",60,2,0,3,9,"CODE39"`,
-				`BARCODE 10,200,"EAN13",60,0,0,2,2,"841234567890"`, `BARCODE 10,300,"25",60,2,0,2,5,"1234"`}, 1)),
+				`BARCODE 10,200,"EAN13",60,0,0,2,2,"841234567890"`, `BARCODE 10,300,"25",60,2,0,2,5,"1234"`,
+			}, 1)),
 		ok("tspl: GS1-128 as 128M with !105 start C and !102 FNC1 after the variable length AI", tsplGuide+"74", t, "label",
 			label(800, 300, el("barcode", 10, 10, "symbology", "gs1-128", "data", "(10)AB12(01)08412345678905", "height", 80)),
 			tspl(800, 300, "GAP 24 dot,0 dot", "UTF-8", []string{`BARCODE 10,10,"128M",80,2,0,2,2,"!105!10210AB12!1020108412345678905"`}, 1)),
@@ -230,16 +232,20 @@ func labelCases() []obj {
 				el("pdf417", 10, 250, "data", "PDF", "module", 3, "height", 9, "security", 2)),
 			tspl(600, 400, "BLINE 16 dot,0 dot", "UTF-8", []string{
 				`QRCODE 10,10,H,5,A,90,"https://example.com/中文"`, `DMATRIX 300,10,300,390,x4,r0,"DM-1"`,
-				`PDF417 10,250,590,150,0,W3,H9,E2,"PDF"`}, 1)),
+				`PDF417 10,250,590,150,0,W3,H9,E2,"PDF"`,
+			}, 1)),
 		ok("tspl: box, filled bar, vertical line, diagonal and ellipse on continuous media, 2 copies", tsplGuide+"88", obj{"language": "tspl", "media": "continuous"}, "label",
 			obj{"width": 400, "height": 300, "copies": 2, "elements": []obj{
 				el("box", 5, 5, "width", 390, "height", 290, "thickness", 3),
 				el("box", 20, 20, "width", 40, "height", 10, "thickness", 5),
 				el("line", 200, 250, "x2", 200, "y2", 50, "thickness", 2),
 				el("line", 20, 50, "x2", 120, "y2", 150, "thickness", 2),
-				el("ellipse", 250, 100, "width", 100, "height", 60, "thickness", 2)}},
-			tspl(400, 300, "GAP 0,0", "UTF-8", []string{"BOX 5,5,395,295,3", "BAR 20,20,40,10", "BAR 200,50,2,200",
-				"DIAGONAL 20,50,120,150,2", "ELLIPSE 250,100,100,60,2"}, 2)),
+				el("ellipse", 250, 100, "width", 100, "height", 60, "thickness", 2),
+			}},
+			tspl(400, 300, "GAP 0,0", "UTF-8", []string{
+				"BOX 5,5,395,295,3", "BAR 20,20,40,10", "BAR 200,50,2,200",
+				"DIAGONAL 20,50,120,150,2", "ELLIPSE 250,100,100,60,2",
+			}, 2)),
 		ok("tspl: a 9 by 2 image as BITMAP bytes, a 0 bit printing", tsplGuide+"85", t, "label",
 			label(100, 100, el("image", 4, 6, "image", checkerPNG)),
 			tspl(100, 100, "GAP 24 dot,0 dot", "UTF-8", []string{"BITMAP 4,6,2,2,0,\x55\x7f\x2a\xff"}, 1)),
@@ -270,7 +276,8 @@ func labelCases() []obj {
 			epl(800, "Q800,24", "I8,0,001", []string{
 				`B10,10,0,1,2,2,50,B,"A\"B\\1"`, `B10,100,0,3,2,5,50,B,"ABC"`, `B10,200,0,E30,2,2,50,N,"841234567890"`,
 				`B10,300,1,UA0,2,2,50,B,"03600029145"`, `B10,400,0,2,2,6,50,B,"1234"`, `B10,500,0,9,2,2,50,B,"C93"`,
-				`B10,600,0,K,3,9,50,B,"A123B"`}, 1)),
+				`B10,600,0,K,3,9,50,B,"A123B"`,
+			}, 1)),
 		bad("epl: GS1-128, whose data format the guide does not give", eplGuide+"52", e, "label",
 			label(400, 200, el("barcode", 0, 0, "symbology", "gs1-128", "data", "(01)08412345678905", "height", 50)), problem("unsupported", 0, "gs1-128")),
 		bad("epl: an EAN-13 narrow bar outside 2 to 4 dots", eplGuide+"52", e, "label",
@@ -286,7 +293,8 @@ func labelCases() []obj {
 				el("box", 5, 5, "width", 390, "height", 290, "thickness", 3),
 				el("box", 20, 20, "width", 40, "height", 10, "thickness", 5),
 				el("line", 20, 100, "x2", 300, "y2", 100, "thickness", 2),
-				el("line", 20, 150, "x2", 120, "y2", 250, "thickness", 3)}},
+				el("line", 20, 150, "x2", 120, "y2", 250, "thickness", 3),
+			}},
 			epl(400, "Q300,0", "I8,0,001", []string{"X5,5,3,395,295", "LO20,20,40,10", "LO20,100,280,2", "LS20,150,3,120,250"}, 4)),
 		bad("epl: an ellipse, which EPL2 cannot draw", eplGuide+"168", e, "label",
 			label(400, 300, el("ellipse", 0, 0, "width", 100, "height", 50)), problem("unsupported", 0, "ellipse")),
@@ -321,14 +329,14 @@ func receiptCases() []obj {
 	text := func(s string, more ...any) obj {
 		o := obj{"type": "text", "text": s}
 		for k := 0; k+1 < len(more); k += 2 {
-			o[more[k].(string)] = more[k+1]
+			o[fmt.Sprint(more[k])] = more[k+1]
 		}
 		return o
 	}
 	block := func(kind string, more ...any) obj {
 		o := obj{"type": kind}
 		for k := 0; k+1 < len(more); k += 2 {
-			o[more[k].(string)] = more[k+1]
+			o[fmt.Sprint(more[k])] = more[k+1]
 		}
 		return o
 	}

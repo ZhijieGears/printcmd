@@ -33,7 +33,8 @@ func TestRenderMatchesLabelary(t *testing.T) {
 	}
 	cases := map[string]map[string]any{}
 	for _, c := range readCases(t, filepath.Join("tests", "cases", "render.json")).Cases {
-		cases[c["note"].(string)] = c
+		note, _ := c["note"].(string)
+		cases[note] = c
 	}
 	s := serverWith(t, dataDir(t), gearkit.Config{})
 	for _, e := range ref.Entries {
@@ -43,7 +44,8 @@ func TestRenderMatchesLabelary(t *testing.T) {
 			continue
 		}
 		req := map[string]any{"values": []any{c["value"]}}
-		for k, v := range c["params"].(map[string]any) {
+		params, _ := c["params"].(map[string]any)
+		for k, v := range params {
 			req[k] = v
 		}
 		_, _, body, err := post(s.URL+"/render", req)

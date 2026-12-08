@@ -23,8 +23,10 @@ func TestProblemKindsMatchTheContract(t *testing.T) {
 	for _, k := range strings.Split(string(m[1]), ",") {
 		want = append(want, strings.TrimSpace(k))
 	}
-	got := []string{string(ProblemMissing), string(ProblemUnsupported), string(ProblemFontRequired), string(ProblemUnencodable),
-		string(ProblemScript), string(ProblemData), string(ProblemImage), string(ProblemPixels), string(ProblemUnreadable)}
+	got := []string{
+		string(ProblemMissing), string(ProblemUnsupported), string(ProblemFontRequired), string(ProblemUnencodable),
+		string(ProblemScript), string(ProblemData), string(ProblemImage), string(ProblemPixels), string(ProblemUnreadable),
+	}
 	slices.Sort(want)
 	slices.Sort(got)
 	if !slices.Equal(got, want) {

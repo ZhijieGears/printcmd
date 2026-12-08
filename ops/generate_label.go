@@ -8,14 +8,14 @@ import (
 )
 
 type LabelOptions struct {
-	Language    gen.LabelRequestLanguage
-	Dpi         int
-	Charset     Charset
-	Media       gen.LabelRequestMedia
-	Gap         int
-	Replace     bool
-	asianEPL    bool
-	codepage    string
+	Language gen.LabelRequestLanguage
+	Dpi      int
+	Charset  Charset
+	Media    gen.LabelRequestMedia
+	Gap      int
+	Replace  bool
+	asianEPL bool
+	codepage string
 }
 
 // languageEncodings are the encodings each language takes and how its commands name them (contract/openapi.yaml
@@ -28,26 +28,69 @@ var languageEncodings = []struct {
 }{
 	{gen.LabelRequestLanguageZpl, []encodingCode{{gen.EncodingUtf8, "28"}}},
 	{gen.LabelRequestLanguageTspl, []encodingCode{
-		{gen.EncodingUtf8, "UTF-8"}, {gen.EncodingCp437, "437"}, {gen.EncodingCp737, "737"}, {gen.EncodingCp850, "850"},
-		{gen.EncodingCp852, "852"}, {gen.EncodingCp855, "855"}, {gen.EncodingCp857, "857"}, {gen.EncodingCp860, "860"},
-		{gen.EncodingCp861, "861"}, {gen.EncodingCp862, "862"}, {gen.EncodingCp863, "863"}, {gen.EncodingCp864, "864"},
-		{gen.EncodingCp865, "865"}, {gen.EncodingCp866, "866"}, {gen.EncodingCp869, "869"},
-		{gen.EncodingWindows1250, "1250"}, {gen.EncodingWindows1251, "1251"}, {gen.EncodingWindows1252, "1252"},
-		{gen.EncodingWindows1253, "1253"}, {gen.EncodingWindows1254, "1254"}, {gen.EncodingWindows1255, "1255"},
-		{gen.EncodingWindows1256, "1256"}, {gen.EncodingWindows1257, "1257"}, {gen.EncodingWindows1258, "1258"},
-		{gen.EncodingIso88591, "8859-1"}, {gen.EncodingIso88592, "8859-2"}, {gen.EncodingIso88593, "8859-3"},
-		{gen.EncodingIso88594, "8859-4"}, {gen.EncodingIso88595, "8859-5"}, {gen.EncodingIso88596, "8859-6"},
-		{gen.EncodingIso88597, "8859-7"}, {gen.EncodingIso88598, "8859-8"}, {gen.EncodingIso88599, "8859-9"},
-		{gen.EncodingIso885910, "8859-10"}, {gen.EncodingIso885915, "8859-15"}, {gen.EncodingShiftJis, "932"},
-		{gen.EncodingGbk, "936"}, {gen.EncodingEucKr, "949"}, {gen.EncodingBig5, "950"},
+		{gen.EncodingUtf8, "UTF-8"},
+		{gen.EncodingCp437, "437"},
+		{gen.EncodingCp737, "737"},
+		{gen.EncodingCp850, "850"},
+		{gen.EncodingCp852, "852"},
+		{gen.EncodingCp855, "855"},
+		{gen.EncodingCp857, "857"},
+		{gen.EncodingCp860, "860"},
+		{gen.EncodingCp861, "861"},
+		{gen.EncodingCp862, "862"},
+		{gen.EncodingCp863, "863"},
+		{gen.EncodingCp864, "864"},
+		{gen.EncodingCp865, "865"},
+		{gen.EncodingCp866, "866"},
+		{gen.EncodingCp869, "869"},
+		{gen.EncodingWindows1250, "1250"},
+		{gen.EncodingWindows1251, "1251"},
+		{gen.EncodingWindows1252, "1252"},
+		{gen.EncodingWindows1253, "1253"},
+		{gen.EncodingWindows1254, "1254"},
+		{gen.EncodingWindows1255, "1255"},
+		{gen.EncodingWindows1256, "1256"},
+		{gen.EncodingWindows1257, "1257"},
+		{gen.EncodingWindows1258, "1258"},
+		{gen.EncodingIso88591, "8859-1"},
+		{gen.EncodingIso88592, "8859-2"},
+		{gen.EncodingIso88593, "8859-3"},
+		{gen.EncodingIso88594, "8859-4"},
+		{gen.EncodingIso88595, "8859-5"},
+		{gen.EncodingIso88596, "8859-6"},
+		{gen.EncodingIso88597, "8859-7"},
+		{gen.EncodingIso88598, "8859-8"},
+		{gen.EncodingIso88599, "8859-9"},
+		{gen.EncodingIso885910, "8859-10"},
+		{gen.EncodingIso885915, "8859-15"},
+		{gen.EncodingShiftJis, "932"},
+		{gen.EncodingGbk, "936"},
+		{gen.EncodingEucKr, "949"},
+		{gen.EncodingBig5, "950"},
 	}},
 	{gen.LabelRequestLanguageEpl, []encodingCode{
-		{gen.EncodingCp437, "0"}, {gen.EncodingCp850, "1"}, {gen.EncodingCp852, "2"}, {gen.EncodingCp860, "3"},
-		{gen.EncodingCp863, "4"}, {gen.EncodingCp865, "5"}, {gen.EncodingCp857, "6"}, {gen.EncodingCp861, "7"},
-		{gen.EncodingCp862, "8"}, {gen.EncodingCp855, "9"}, {gen.EncodingCp866, "10"}, {gen.EncodingCp737, "11"},
-		{gen.EncodingCp869, "13"}, {gen.EncodingWindows1252, "A"}, {gen.EncodingWindows1250, "B"},
-		{gen.EncodingWindows1251, "C"}, {gen.EncodingWindows1253, "D"}, {gen.EncodingWindows1254, "E"},
-		{gen.EncodingWindows1255, "F"}, {gen.EncodingGbk, ""}, {gen.EncodingBig5, ""}, {gen.EncodingShiftJis, ""},
+		{gen.EncodingCp437, "0"},
+		{gen.EncodingCp850, "1"},
+		{gen.EncodingCp852, "2"},
+		{gen.EncodingCp860, "3"},
+		{gen.EncodingCp863, "4"},
+		{gen.EncodingCp865, "5"},
+		{gen.EncodingCp857, "6"},
+		{gen.EncodingCp861, "7"},
+		{gen.EncodingCp862, "8"},
+		{gen.EncodingCp855, "9"},
+		{gen.EncodingCp866, "10"},
+		{gen.EncodingCp737, "11"},
+		{gen.EncodingCp869, "13"},
+		{gen.EncodingWindows1252, "A"},
+		{gen.EncodingWindows1250, "B"},
+		{gen.EncodingWindows1251, "C"},
+		{gen.EncodingWindows1253, "D"},
+		{gen.EncodingWindows1254, "E"},
+		{gen.EncodingWindows1255, "F"},
+		{gen.EncodingGbk, ""},
+		{gen.EncodingBig5, ""},
+		{gen.EncodingShiftJis, ""},
 		{gen.EncodingEucKr, ""},
 	}},
 }

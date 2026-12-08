@@ -48,16 +48,23 @@ var ownTables = []struct {
 	e     gen.Encoding
 	table *[256]rune
 }{
-	{gen.EncodingCp737, &cp737}, {gen.EncodingCp775, &cp775}, {gen.EncodingCp857, &cp857}, {gen.EncodingCp861, &cp861},
-	{gen.EncodingCp864, &cp864}, {gen.EncodingCp869, &cp869},
+	{gen.EncodingCp737, &cp737},
+	{gen.EncodingCp775, &cp775},
+	{gen.EncodingCp857, &cp857},
+	{gen.EncodingCp861, &cp861},
+	{gen.EncodingCp864, &cp864},
+	{gen.EncodingCp869, &cp869},
 }
 
 var multibyteEncodings = []struct {
 	e   gen.Encoding
 	enc encoding.Encoding
 }{
-	{gen.EncodingShiftJis, japanese.ShiftJIS}, {gen.EncodingGbk, simplifiedchinese.GBK},
-	{gen.EncodingGb18030, simplifiedchinese.GB18030}, {gen.EncodingEucKr, korean.EUCKR}, {gen.EncodingBig5, traditionalchinese.Big5},
+	{gen.EncodingShiftJis, japanese.ShiftJIS},
+	{gen.EncodingGbk, simplifiedchinese.GBK},
+	{gen.EncodingGb18030, simplifiedchinese.GB18030},
+	{gen.EncodingEucKr, korean.EUCKR},
+	{gen.EncodingBig5, traditionalchinese.Big5},
 }
 
 // charmaps are the single-byte encodings golang.org/x/text v0.44.0 has; the others are in codepage_tables.go.
@@ -65,19 +72,37 @@ var charmaps = []struct {
 	e     gen.Encoding
 	table *charmap.Charmap
 }{
-	{gen.EncodingCp437, charmap.CodePage437}, {gen.EncodingCp850, charmap.CodePage850}, {gen.EncodingCp852, charmap.CodePage852},
-	{gen.EncodingCp855, charmap.CodePage855}, {gen.EncodingCp858, charmap.CodePage858}, {gen.EncodingCp860, charmap.CodePage860},
-	{gen.EncodingCp862, charmap.CodePage862}, {gen.EncodingCp863, charmap.CodePage863}, {gen.EncodingCp865, charmap.CodePage865},
-	{gen.EncodingCp866, charmap.CodePage866}, {gen.EncodingWindows874, charmap.Windows874},
-	{gen.EncodingWindows1250, charmap.Windows1250}, {gen.EncodingWindows1251, charmap.Windows1251},
-	{gen.EncodingWindows1252, charmap.Windows1252}, {gen.EncodingWindows1253, charmap.Windows1253},
-	{gen.EncodingWindows1254, charmap.Windows1254}, {gen.EncodingWindows1255, charmap.Windows1255},
-	{gen.EncodingWindows1256, charmap.Windows1256}, {gen.EncodingWindows1257, charmap.Windows1257},
-	{gen.EncodingWindows1258, charmap.Windows1258}, {gen.EncodingIso88591, charmap.ISO8859_1},
-	{gen.EncodingIso88592, charmap.ISO8859_2}, {gen.EncodingIso88593, charmap.ISO8859_3}, {gen.EncodingIso88594, charmap.ISO8859_4},
-	{gen.EncodingIso88595, charmap.ISO8859_5}, {gen.EncodingIso88596, charmap.ISO8859_6}, {gen.EncodingIso88597, charmap.ISO8859_7},
-	{gen.EncodingIso88598, charmap.ISO8859_8}, {gen.EncodingIso88599, charmap.ISO8859_9},
-	{gen.EncodingIso885910, charmap.ISO8859_10}, {gen.EncodingIso885915, charmap.ISO8859_15},
+	{gen.EncodingCp437, charmap.CodePage437},
+	{gen.EncodingCp850, charmap.CodePage850},
+	{gen.EncodingCp852, charmap.CodePage852},
+	{gen.EncodingCp855, charmap.CodePage855},
+	{gen.EncodingCp858, charmap.CodePage858},
+	{gen.EncodingCp860, charmap.CodePage860},
+	{gen.EncodingCp862, charmap.CodePage862},
+	{gen.EncodingCp863, charmap.CodePage863},
+	{gen.EncodingCp865, charmap.CodePage865},
+	{gen.EncodingCp866, charmap.CodePage866},
+	{gen.EncodingWindows874, charmap.Windows874},
+	{gen.EncodingWindows1250, charmap.Windows1250},
+	{gen.EncodingWindows1251, charmap.Windows1251},
+	{gen.EncodingWindows1252, charmap.Windows1252},
+	{gen.EncodingWindows1253, charmap.Windows1253},
+	{gen.EncodingWindows1254, charmap.Windows1254},
+	{gen.EncodingWindows1255, charmap.Windows1255},
+	{gen.EncodingWindows1256, charmap.Windows1256},
+	{gen.EncodingWindows1257, charmap.Windows1257},
+	{gen.EncodingWindows1258, charmap.Windows1258},
+	{gen.EncodingIso88591, charmap.ISO8859_1},
+	{gen.EncodingIso88592, charmap.ISO8859_2},
+	{gen.EncodingIso88593, charmap.ISO8859_3},
+	{gen.EncodingIso88594, charmap.ISO8859_4},
+	{gen.EncodingIso88595, charmap.ISO8859_5},
+	{gen.EncodingIso88596, charmap.ISO8859_6},
+	{gen.EncodingIso88597, charmap.ISO8859_7},
+	{gen.EncodingIso88598, charmap.ISO8859_8},
+	{gen.EncodingIso88599, charmap.ISO8859_9},
+	{gen.EncodingIso885910, charmap.ISO8859_10},
+	{gen.EncodingIso885915, charmap.ISO8859_15},
 }
 
 func (c Charset) Name() gen.Encoding { return c.name }

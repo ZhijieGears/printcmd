@@ -10,11 +10,11 @@ functions:
         - {title: Zebra ZPL II Programming Guide P1134473-06EN (2025), url: https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf}
         - {title: Labelary ZPL 打印机仿真（差分参照）, url: https://labelary.com/service.html}
       search:
-        standard: none
+        standard: [Zebra Link-OS SDK]
         complete: [portakal, BinaryKits.Zpl]
         used: [BinaryKits.Zpl, zebra-zpl]
         best: {go: [go-zpl], rust: [zpl-toolchain], c_cpp: none, python: [simple-zpl2], java: [zebra-zpl], javascript: [portakal]}
-        new: [portakal, go-zpl, zpl-toolchain]
+        new: [portakal, go-zpl, zpl-toolchain, zpl-builder]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, kb知识库]
       rewrite: {condition: cheap, why: 元素到命令是照手册逐条的映射（每个元素一两条命令），重写的代价很低；现成的生成库各有自己的标签模型，都不做契约要的逐项问题（font_required、script、unencodable、data）与跨 ZPL、TSPL、EPL 的同一份元素模型，Go 的 go-zpl 只有 ZPL 的构建器}
       candidates:
@@ -28,6 +28,9 @@ functions:
         - {name: zebra-zpl, project: https://github.com/w3blogfr/zebra-zpl, version: 0.0.4, lang: java, license: MIT, fit: {extras: none, released: "2023-01-12", commits: 0, license_use: project, deploy: JVM 服务, vulns: none}, why: 停止维护（近一年没有提交），且要为微秒级的功能起 JVM 服务}
         - {name: zpl, project: https://github.com/cod3monk/zpl, version: 0.1.13, lang: python, license: AGPL-3.0, fit: {extras: none, released: "2025-11-24", commits: 0, license_use: none, deploy: Python 库, vulns: none}, why: 许可不能用（AGPL-3.0）}
         - {name: JSZPL, project: https://github.com/DanieLeeuwner/JSZPL, version: 2.0.1, lang: javascript, license: GPL-3.0, fit: {extras: none, released: "2026-05-05", commits: 19, license_use: none, deploy: Node.js, vulns: none}, why: 许可不能用（GPL-3.0）}
+        - {name: Zebra Link-OS SDK, project: https://www.zebra.com/us/en/support-downloads/printer-software/link-os-multiplatform-sdk.html, version: none, lang: java, license: proprietary, fit: {extras: 打印机连接、状态、格式模板的变量替换, released: none, commits: none, license_use: none, deploy: 闭源的厂商 SDK（Java、.NET 等）, vulns: none}, why: 厂商给的 SDK 只管连接、状态与模板变量替换，没有从元素生成 ZPL 的部分；闭源商业许可，不能进项目}
+        - {name: ZPLForge, project: https://github.com/chrishanzlik/ZPLForge, version: none, lang: csharp, license: MIT, fit: {extras: none, released: none, commits: 0, license_use: project, deploy: .NET 运行时，单独的服务, vulns: none}, why: 停止维护（2023-10 后没有提交），且要为微秒级的拼接单独起 .NET 服务}
+        - {name: zpl-builder, project: https://github.com/LudSoc/zpl-builder, version: 0.1.0, lang: rust, license: MIT, fit: {extras: none, released: "2026-04-10", commits: none, license_use: project, deploy: Rust 库，要编成 WASM 或单独的程序, vulns: none}, why: 只有一个 0.1.0 版本、仓库已不可访问；只构建 ZPL，不报逐项问题；构建是微秒级，WASM 边界的开销与它本身同一个量级}
     - part: tspl
       status: 进行中
       note: >-
@@ -38,8 +41,8 @@ functions:
         standard: none
         complete: [portakal]
         used: [tspl2-driver]
-        best: {go: [gotspl], rust: [tspl2], c_cpp: none, python: [tsclib], java: [tspl2-driver], javascript: [portakal]}
-        new: [portakal]
+        best: {go: [gotspl, psdk-go], rust: [tspl2], c_cpp: none, python: [tsclib], java: [tspl2-driver], javascript: [portakal, printer-command-generator]}
+        new: [portakal, printer-command-generator, tspl-generator]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, Packagist, GitHub, kb知识库]
       no_reference: TSC 不给参照实现；能运行的 TSPL 渲染只有 labelize，它把字体 0 当点阵字体 1 画（字号差几倍，见 render-tspl），不能当参照；生成库各有自己的模型。正确性由逐字节的用例守住，期望值照手册写
       rewrite: {condition: cheap, why: 同 zpl：照手册逐条映射，重写的代价很低；现成的库都不报逐项问题，也不按 CODEPAGE 编码文字}
@@ -51,6 +54,10 @@ functions:
         - {name: tspl2, project: https://github.com/aectaan/tspl2, version: 0.3.0, lang: rust, license: MIT, fit: {extras: 打印机连接, released: "2024-07-17", commits: 0, license_use: project, deploy: Rust 库, vulns: none}, why: 近一年没有提交，命令覆盖少（没有 BLOCK、DMATRIX、PDF417 与代码页）}
         - {name: tsclib, project: https://pypi.org/project/tsclib/, version: 0.1.4, lang: python, license: MIT, fit: {extras: 发送打印, released: "2025-11-03", commits: none, license_use: project, deploy: Python 宿主, vulns: none}, why: 只是发送原始 TSPL 字符串的封装，不从元素生成}
         - {name: label-printer, project: https://github.com/php-aidc/label-printer, version: "0.4", lang: php, license: MIT, fit: {extras: TCP 发送, released: "2021-11-17", commits: 0, license_use: project, deploy: PHP 运行时, vulns: none}, why: 停止维护（2021 年后没有提交）}
+        - {name: tspl-generator, project: https://www.npmjs.com/package/tspl-generator, version: 1.0.1, lang: javascript, license: ISC, fit: {extras: none, released: "2025-03-04", commits: none, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 部署成本明显不相称（为微秒级的拼接单独起 Node.js 服务）；不按 CODEPAGE 编码文字}
+        - {name: "@posprint/command-builder", project: https://github.com/sloth-dance/command-builder, version: 0.0.50, lang: javascript, license: MIT, fit: {extras: ESC/POS, released: "2024-04-07", commits: none, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 停止维护（2024-04 后没有发布），且要 Node.js 服务}
+        - {name: printer-command-generator, project: https://www.npmjs.com/package/printer-command-generator, version: 1.0.12, lang: javascript, license: MIT, fit: {extras: ZPL, released: "2025-10-14", commits: none, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 部署成本明显不相称（Node.js 服务），不报逐项问题、不按代码页编码}
+        - {name: psdk-go, project: https://github.com/prtmax/psdk-go, version: none, lang: go, license: none, fit: {extras: 蓝牙与网络连接打印机, released: none, commits: 6, license_use: none, deploy: Go 库；默认用 TinyGo 的蓝牙，桌面可选 cgo, vulns: none}, why: 没有许可证，不能用；是打印机连接与传输的 SDK，不从元素生成 TSPL}
     - part: epl
       status: 进行中
       note: >-
@@ -58,17 +65,20 @@ functions:
       refs:
         - {title: Zebra EPL2 Programming Guide 14245L-003, url: https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf}
       search:
-        standard: none
+        standard: [Zebra Link-OS SDK]
         complete: [portakal]
-        used: [portakal]
+        used: [portakal, node-epl]
         best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: [portakal]}
         new: [portakal]
-        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, Packagist, GitHub, kb知识库]
       no_reference: Zebra 不给参照实现，Labelary 不读 EPL2；能运行的 EPL2 渲染只有 labelize，它不认 I 命令的代码页（把 8 位字节当 UTF-8 丢掉，见 render-epl），不能当参照。正确性由逐字节的用例守住，期望值照手册写
       rewrite: {condition: cheap, why: 同 zpl：照手册逐条映射，重写的代价很低；能生成 EPL2 的只有 portakal（要 Node.js 服务）}
       candidates:
         - {own: true, lang: go, cases: 12/12, chosen: true, note: 适配已定，不测}
         - {name: portakal, project: https://github.com/productdevbook/portakal, version: 0.5.0, lang: typescript, license: MIT, fit: {extras: 九种打印语言与 SVG 预览, released: "2026-04-02", commits: 70, license_use: project, deploy: Node.js 运行时，要单独起一个服务, vulns: none}, why: 部署成本明显不相称（为微秒级的拼接单独起 Node.js 服务）}
+        - {name: Zebra Link-OS SDK, project: https://www.zebra.com/us/en/support-downloads/printer-software/link-os-multiplatform-sdk.html, version: none, lang: java, license: proprietary, fit: {extras: 打印机连接与状态, released: none, commits: none, license_use: none, deploy: 闭源的厂商 SDK, vulns: none}, why: EPL2 只原样转发给打印机，不生成；闭源商业许可}
+        - {name: opensoft-epl, project: https://github.com/opensoft/epl, version: 1.0.2, lang: php, license: MIT, fit: {extras: none, released: "2016-02-08", commits: 0, license_use: project, deploy: PHP 运行时, vulns: none}, why: 停止维护（2016 年后没有提交），它的 README 写明命令不全}
+        - {name: node-epl, project: https://github.com/wankdanker/node-epl, version: 0.0.7, lang: javascript, license: MIT, fit: {extras: none, released: "2022-03-16", commits: 0, license_use: project, deploy: Node.js 运行时, vulns: none}, why: 停止维护（近一年没有提交），仓库没有许可证文件，只靠 npm 元数据写的 MIT}
   "小票指令生成：ESC/POS（多语言编码、二维码、切纸）":
     - part: escpos
       status: 进行中
@@ -79,10 +89,10 @@ functions:
         - {title: Unicode 代码页映射文件（Microsoft 的 PC 代码页）, url: https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/PC/}
         - {title: escpos-printer-db 打印机档案（各厂商的代码页编号）, url: https://github.com/receipt-print-hq/escpos-printer-db}
       search:
-        standard: none
+        standard: [Epson ePOS SDK]
         complete: [ReceiptPrinterEncoder, python-escpos]
-        used: [python-escpos, escpos-php, node-escpos]
-        best: {go: [poster, hennedo-escpos], rust: [escpos-rs], c_cpp: none, python: [python-escpos], java: [escpos-coffee], javascript: [ReceiptPrinterEncoder]}
+        used: [python-escpos, escpos-php, node-escpos, ESCPOS-ThermalPrinter-Android]
+        best: {go: [poster, hennedo-escpos], rust: [escpos-rs], c_cpp: none, python: [python-escpos], java: [escpos-coffee, ESCPOS-ThermalPrinter-Android], javascript: [ReceiptPrinterEncoder, receiptline]}
         new: [poster, portakal]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, Packagist, GitHub, kb知识库]
       no_reference: Epson 不给参照实现；Go 的候选都不做汉字模式（poster 只按代码页表替换，hennedo 与 kenshaw 直接写 UTF-8），别的语言的候选要各自的运行时、模型也不同，没有接成差分参照。正确性由逐字节的用例守住，期望值照 Epson 命令参考与 Unicode 映射文件写，代码页表由 ops/codepage_tables_test.go 逐字节核对映射文件
@@ -100,6 +110,9 @@ functions:
         - {name: escpos-rs, project: https://github.com/fabienbellanger/escpos-rs, version: 0.20.2, lang: rust, license: MIT, fit: {extras: USB、网络与串口驱动, released: "2026-11-25", commits: 38, license_use: project, deploy: Rust 库，要编成 WASM 或单独的程序, vulns: none}, why: 缺核心功能：只有少数代码页（PC437、PC850 等），没有汉字模式}
         - {name: ESC-POS-.NET, project: https://github.com/lukevp/ESC-POS-.NET, version: 3.0.0, lang: csharp, license: MIT, fit: {extras: 打印机状态回读, released: "2022-08-18", commits: 0, license_use: project, deploy: .NET 服务, vulns: none}, why: 停止维护（2022 年后没有发布，近一年没有提交）}
         - {name: portakal, project: https://github.com/productdevbook/portakal, version: 0.5.0, lang: typescript, license: MIT, fit: {extras: 九种打印语言与 SVG 预览, released: "2026-04-02", commits: 70, license_use: project, deploy: Node.js 运行时，要单独起一个服务, vulns: none}, why: 部署成本明显不相称（Node.js 服务），小票只按 UTF-8 写}
+        - {name: Epson ePOS SDK, project: https://download4.epson.biz/sec_pubs/pos/reference_en/epos_and/index.html, version: none, lang: java, license: proprietary, fit: {extras: 打印机连接、状态、各型号的打印方法, released: none, commits: none, license_use: none, deploy: 闭源的厂商 SDK（Android、iOS、Windows、网页），只连 Epson 打印机, vulns: none}, why: 厂商的 SDK，闭源专有许可，不能进项目，也不能运行来当参照}
+        - {name: receiptline, project: https://github.com/receiptline/receiptline, version: 4.0.4, lang: javascript, license: Apache-2.0, fit: {extras: 类 Markdown 的小票描述转 ESC/POS、StarPRNT 与 SVG, released: "2026-07-31", commits: 16, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 输入是它自己的类 Markdown 文本，不是块模型；部署成本明显不相称（Node.js 服务）}
+        - {name: ESCPOS-ThermalPrinter-Android, project: https://github.com/DantSu/ESCPOS-ThermalPrinter-Android, version: 3.4.0, lang: java, license: MIT, fit: {extras: 蓝牙、USB、网络连接, released: "2023-10-23", commits: 0, license_use: project, deploy: Android 库, vulns: none}, why: 只在 Android 上用，近一年没有提交}
   "打印指令预览渲染（ZPL 等转图片，给用户看打印预览）":
     - part: render-zpl
       status: 进行中
@@ -113,8 +126,8 @@ functions:
         standard: none
         complete: [labelize, Labelary]
         used: [BinaryKits.Zpl, zebrash, Labelary]
-        best: {go: [zebrash, go-zpl], rust: [labelize], c_cpp: none, python: none, java: none, javascript: [zplr]}
-        new: [labelize, go-zpl, zplr]
+        best: {go: [zebrash, go-zpl], rust: [labelize, zpl-forge], c_cpp: none, python: none, java: none, javascript: [zplr, zpl-renderer-js]}
+        new: [labelize, go-zpl, zplr, zpl-forge]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, kb知识库]
       data: [labelize]
       candidates:
@@ -125,6 +138,13 @@ functions:
         - {name: BinaryKits.Zpl, project: https://github.com/BinaryKits/BinaryKits.Zpl, version: 1.3.1, lang: csharp, license: MIT, fit: {extras: ZPL 构建器, released: "2026-08-21", commits: 6, license_use: project, deploy: .NET 运行时，单独的服务, vulns: none}, why: 同源的实现已经测过并落后：zebrash 部分移植自它（zebrash 的 README），而 zebrash 不如 labelize；另要单独起 .NET 服务}
         - {name: zplr, project: https://github.com/le2ni/zplr, version: 0.3.0, lang: typescript, license: MIT, fit: {extras: 浏览器里渲染, released: "2026-07-27", commits: 49, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 部署成本明显不相称：每张标签毫秒级，同样的事 labelize 在进程内做，再起一个 Node.js 服务只多一跳}
         - {name: Labelary, project: https://labelary.com/, version: API v1 (2026-12-08), lang: service, license: none, roles: [reference], fit: {extras: 完整的 ZPL II 仿真（下载字体、^DF/^XF、PDF 输出）, released: none, commits: none, license_use: none, deploy: 别人托管的网络服务（免费档每秒 3 次、每天 5000 次），不能进部署, vulns: none}, why: 闭源的托管服务，只当差分参照（输出存在 tests/sources/labelary-render-zpl.json）}
+        - {name: zpl-forge, project: https://github.com/rafael-arreola/zpl-forge, version: 0.3.2, lang: rust, license: MIT OR Apache-2.0, fit: {extras: 矢量 PDF 输出、模板变量, released: "2026-07-25", commits: 100, license_use: project, deploy: Rust 库，进 Go 的 Gear 要编成 WASM, vulns: none}, cases: 5/6, why: 原生跑过用例（同 bench/labelize-native 的做法，2026-12-08）：只画第一个格式（两个格式的用例少一页）；generateLabel 写的标签上 ^CI28 的文字、Code 128 与 QR 都没画，EAN-13 的人读字符少校验位，与 Labelary 差 10.51% 的像素（另两页 1.40% 与 0.06%），没通过适配}
+        - {name: zpl-codyps, project: https://github.com/codyps/zpl, version: 0.3.2, lang: rust, license: OSL-3.0, fit: {extras: none, released: "2026-10-18", commits: 100, license_use: none, deploy: Rust 库, vulns: none}, why: 许可不能用（OSL-3.0，强 copyleft）}
+        - {name: zpl-rs, project: https://crates.io/crates/zpl-rs, version: 0.2.0, lang: rust, license: MIT, fit: {extras: none, released: "2026-12-08", commits: none, license_use: project, deploy: Rust 绑定，经 FFI 带进 go-zpl 的 Go 运行时, vulns: none}, why: 同源的实现已经测过并落后：它是 go-zpl 的 Rust 包装，go-zpl 没通过适配}
+        - {name: zpl-renderer-js, project: https://github.com/Fabrizz/zpl-renderer-js, version: 5.0.0, lang: javascript, license: MIT, fit: {extras: 浏览器里渲染, released: "2026-10-20", commits: none, license_use: project, deploy: Node.js 或浏览器（zebrash 编成的 WASM）, vulns: none}, why: 同源的实现已经测过：它是 zebrash 编成 WASM 的包装，再要 Node.js 服务}
+        - {name: zpl-renderer-php, project: https://github.com/m-stilling/zpl-renderer-php, version: v0.2.0, lang: php, license: MIT, fit: {extras: PDF 与 SVG 输出, released: "2026-09-26", commits: none, license_use: project, deploy: PHP 8.3 运行时与 gd 扩展，单独的服务, vulns: none}, why: 部署成本明显不相称：每张标签毫秒级，同样的事 labelize 在进程内做，再起 PHP 服务只多一跳}
+        - {name: Neodynamic ZPLPrinter Emulator SDK, project: https://www.neodynamic.com/products/zpl-printer-emulator-sdk/, version: none, lang: csharp, license: proprietary, fit: {extras: PDF、多种图片格式, released: none, commits: none, license_use: none, deploy: 商业的 .NET 库, vulns: none}, why: 商业许可，要付费，不能进项目}
+        - {name: zpl-viewer, project: https://github.com/1linux/zpl-viewer, version: 0.9.3, lang: pascal, license: GPL-2.0, fit: {extras: 桌面查看器, released: "2026-11-28", commits: 17, license_use: none, deploy: 桌面程序, vulns: none}, why: 许可不能用（GPL-2.0）}
     - part: render-tspl
       status: 进行中
       note: >-
@@ -152,13 +172,15 @@ functions:
         standard: none
         complete: [labelize]
         used: [labelize]
-        best: {go: none, rust: [labelize], c_cpp: none, python: none, java: none, javascript: [portakal]}
-        new: [labelize, portakal]
-        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
+        best: {go: none, rust: [labelize], c_cpp: none, python: [labelscope], java: none, javascript: [portakal]}
+        new: [labelize, portakal, labelscope]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, kb知识库]
       data: [labelize]
       candidates:
         - {name: labelize, project: https://github.com/GOODBOY008/labelize, version: 1.13.0, lang: rust, license: MIT AND BSD-3-Clause, fit: {extras: ZPL、TSPL、CPCL、DPL, released: "2026-11-26", commits: 100, license_use: project, deploy: 编成 WASM 进程内（labelize.wasm）, vulns: none}, cases: 1/1}
         - {name: portakal, project: https://github.com/productdevbook/portakal, version: 0.5.0, lang: typescript, license: MIT, fit: {extras: 九种语言的解析与 SVG 预览, released: "2026-04-02", commits: 70, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 预览画的是它自己的标签模型的 SVG；另要 Node.js 服务}
+        - {name: labelscope, project: https://github.com/Xpertik/labelscope, version: 0.1.0, lang: python, license: Apache-2.0, fit: {extras: none, released: "2026-04-20", commits: 9, license_use: project, deploy: Python 宿主；条码要 treepoem 与 Ghostscript（AGPL-3.0）, vulns: none}, why: 缺核心功能：它的解析器（labelscope/epl2/parser.py）只认 N、R、q、Q、S、D、A、B、b、P，没有 I（代码页，一律按 437 解码）、X、LO、LS、GW，只做 203 dpi；画条码要 Ghostscript，许可不能用}
+        - {name: Neodynamic EPLPrinter Emulator SDK, project: https://www.neodynamic.com/products/epl-printer-emulator-sdk/, version: none, lang: csharp, license: proprietary, fit: {extras: PDF、多种图片格式, released: none, commits: none, license_use: none, deploy: 商业的 .NET 库, vulns: none}, why: 商业许可，要付费，不能进项目}
     - part: render-escpos
       status: 进行中
       note: >-
@@ -169,9 +191,9 @@ functions:
         standard: none
         complete: [poster, ReceiptPrinterRenderer]
         used: [escpos-tools, thermal]
-        best: {go: [escpos-render, poster], rust: [thermal], c_cpp: none, python: none, java: none, javascript: [ReceiptPrinterRenderer]}
-        new: [escpos-render, poster, ReceiptPrinterRenderer]
-        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, Packagist, GitHub, kb知识库]
+        best: {go: [escpos-render, poster], rust: [thermal, escpresso], c_cpp: none, python: none, java: none, javascript: [ReceiptPrinterRenderer]}
+        new: [escpos-render, poster, ReceiptPrinterRenderer, escpresso]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, Packagist, GitHub, kb知识库]
       data: [labelize]
       candidates:
         - {own: true, lang: go, cases: 2/2, uses: [labelize 1.13.0（labelize.wasm）]}
@@ -180,3 +202,9 @@ functions:
         - {name: thermal, project: https://github.com/zachzurn/thermal, version: none, lang: rust, license: Apache-2.0, fit: {extras: HTML 输出, released: none, commits: 1, license_use: project, deploy: Rust，没有发布到 crates.io, vulns: none}, why: 从没发布版本，近一年只有 1 个提交}
         - {name: ReceiptPrinterRenderer, project: https://github.com/NielsLeenheer/ReceiptPrinterRenderer, version: 1.1.0, lang: javascript, license: MIT, fit: {extras: StarPRNT, released: "2026-09-18", commits: 100, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 部署成本明显不相称：为每张几毫秒的预览单独起 Node.js 服务}
         - {name: escpos-tools, project: https://github.com/receipt-print-hq/escpos-tools, version: none, lang: php, license: MIT, fit: {extras: 转 HTML, released: none, commits: 0, license_use: project, deploy: PHP 运行时, vulns: none}, why: 停止维护（2023 年后没有提交），要 PHP 运行时}
+        - {name: escpresso, project: https://github.com/jflaflamme/escpresso, version: v0.1.4, lang: rust, license: MIT, fit: {extras: TCP 9100 接收、实时界面, released: "2026-11-15", commits: 14, license_use: project, deploy: 带 egui 界面的桌面程序，不是库, vulns: none}, why: 缺核心功能：汉字命令（FS &、FS C 等）只吞掉不画（它的 docs/COMMANDS.md），中文小票画不出；是桌面程序而不是字节到图片的库}
+        - {name: Posrender, project: https://www.nuget.org/packages/Posrender, version: 0.1.0, lang: csharp, license: none, fit: {extras: none, released: none, commits: none, license_use: none, deploy: .NET 运行时，单独的服务, vulns: none}, why: 只有一个 0.1.0 版本、没有源码仓库与许可证；另要 .NET 服务}
+        - {name: CrossEscPos, project: https://github.com/danielmeza/CrossEscPosEmulator, version: 1.3.2, lang: csharp, license: MIT, fit: {extras: 桌面与浏览器的仿真界面, released: none, commits: none, license_use: project, deploy: .NET 运行时（Avalonia、SkiaSharp），单独的服务, vulns: none}, why: 部署成本明显不相称：为每张几毫秒的预览单独起 .NET 服务；README 不提汉字模式}
+        - {name: EscPosUtils, project: https://github.com/kunif/EscPosUtils, version: none, lang: csharp, license: none, fit: {extras: 命令解码成文字, released: none, commits: 0, license_use: none, deploy: .NET, vulns: none}, why: 许可不明（仓库没有可识别的许可证），2023 年后没有提交；只把命令解码成文字，不画图}
+        - {name: escpos-netprinter, project: https://github.com/gilbertfl/escpos-netprinter, version: "3.3", lang: python, license: AGPL-3.0, fit: {extras: 虚拟网络打印机, released: "2026-10-22", commits: 7, license_use: none, deploy: Python 服务, vulns: none}, why: 许可不能用（AGPL-3.0）}
+        - {name: receiptjs, project: https://www.npmjs.com/package/receiptjs, version: none, lang: javascript, license: none, fit: {extras: none, released: none, commits: none, license_use: none, deploy: Node.js, vulns: none}, why: 缺核心功能：把类 Markdown 的描述画成图，不读 ESC/POS 字节}

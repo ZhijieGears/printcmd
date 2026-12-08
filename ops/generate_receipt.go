@@ -37,13 +37,34 @@ var epsonTables = []struct {
 	n int
 	e gen.Encoding
 }{
-	{0, gen.EncodingCp437}, {16, gen.EncodingWindows1252}, {19, gen.EncodingCp858}, {2, gen.EncodingCp850},
-	{3, gen.EncodingCp860}, {4, gen.EncodingCp863}, {5, gen.EncodingCp865}, {18, gen.EncodingCp852},
-	{39, gen.EncodingIso88592}, {40, gen.EncodingIso885915}, {45, gen.EncodingWindows1250}, {13, gen.EncodingCp857},
-	{48, gen.EncodingWindows1254}, {14, gen.EncodingCp737}, {38, gen.EncodingCp869}, {15, gen.EncodingIso88597},
-	{47, gen.EncodingWindows1253}, {17, gen.EncodingCp866}, {34, gen.EncodingCp855}, {46, gen.EncodingWindows1251},
-	{33, gen.EncodingCp775}, {51, gen.EncodingWindows1257}, {35, gen.EncodingCp861}, {36, gen.EncodingCp862},
-	{49, gen.EncodingWindows1255}, {37, gen.EncodingCp864}, {50, gen.EncodingWindows1256}, {52, gen.EncodingWindows1258},
+	{0, gen.EncodingCp437},
+	{16, gen.EncodingWindows1252},
+	{19, gen.EncodingCp858},
+	{2, gen.EncodingCp850},
+	{3, gen.EncodingCp860},
+	{4, gen.EncodingCp863},
+	{5, gen.EncodingCp865},
+	{18, gen.EncodingCp852},
+	{39, gen.EncodingIso88592},
+	{40, gen.EncodingIso885915},
+	{45, gen.EncodingWindows1250},
+	{13, gen.EncodingCp857},
+	{48, gen.EncodingWindows1254},
+	{14, gen.EncodingCp737},
+	{38, gen.EncodingCp869},
+	{15, gen.EncodingIso88597},
+	{47, gen.EncodingWindows1253},
+	{17, gen.EncodingCp866},
+	{34, gen.EncodingCp855},
+	{46, gen.EncodingWindows1251},
+	{33, gen.EncodingCp775},
+	{51, gen.EncodingWindows1257},
+	{35, gen.EncodingCp861},
+	{36, gen.EncodingCp862},
+	{49, gen.EncodingWindows1255},
+	{37, gen.EncodingCp864},
+	{50, gen.EncodingWindows1256},
+	{52, gen.EncodingWindows1258},
 }
 
 // PrinterOf reads the code tables (Epson's when none are given) and the multibyte encoding; an error is an invalid
@@ -425,5 +446,6 @@ func (s *receiptState) image(p *Problems, i int, b gen.ReceiptBlock) {
 	s.buf.Write(m.Bits)
 }
 
-// u8 is a parameter byte: contract/openapi.yaml bounds every value passed here to 0 to 255, or it is half of a byte pair.
+// u8 is a parameter byte: contract/openapi.yaml bounds every value passed here to 0 to 255, or it is half of a
+// byte pair.
 func u8(n int) byte { return byte(n & 0xFF) }
