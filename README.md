@@ -63,7 +63,14 @@
 - `bench/load`：量加载（`gearbench -load`）：装上已发布的数据包，项目提供的表（`gear.yaml` 的 `provided`）从 `tests/data/<表>.csv` 的样例行建出来。
 - 别的语言按原生方式量的候选列在 `bench/native.yaml`。
 
-结论（读数待测）：生成的四个部分用自己的实现：元素到命令是照手册逐条的映射，现成的生成库各有自己的标签模型，都不报逐项问题、不按代码页与汉字模式编码，或者要为微秒级的拼接单独起 Node.js、.NET、Python 的服务；只有自己的实现通过适配，不计时。render-zpl 有三个候选通过适配：labelize（Rust，原生由 `bench/labelize-native` 量，Gear 里是它的 WASM）、zebrash（Go）与 go-zpl（Go，生成的标签与 Labelary 差 11.6% 的像素，没通过）；labelize 与 Labelary 最接近（差 0.03%–1.07%，zebrash 0.04%–2.46%），是 Gear 现在的实现，计时由协调的会话跑 `gearbench render-zpl`。render-tspl、render-epl、render-escpos 只有 labelize 一条路（自己的 ESC/POS 解释器也交给它画），带着上面的差距，记在 `candidates.yaml`。跑 bench 要 Rust（labelize 的原生形态）；`bench/load` 量 `labelize` 这个加载单位。
+结论（`bench/results/2026-12-08-8af8fb1`，提交 8af8fb1，性能电源模式）：
+
+- 生成的四个部分（zpl、tspl、epl、escpos）用自己的实现：元素到命令是照手册逐条的映射，现成的生成库各有自己的标签模型，都不报逐项问题、不按代码页与汉字模式编码，或者要为微秒级的拼接单独起 Node.js、.NET、Python 的服务；只有自己的实现通过适配，不计时。
+- render-zpl 选 labelize，交付形态是编成 WASM 的 `labelize.wasm`（Gear 不开 cgo；原生 0.45–0.47 ms，WASM 2.17–2.19 ms，一张预览毫秒级，差的这点不影响用）。通过适配的另一个是 zebrash（Go）：每张耗时相当（2.14–2.27 ms，在两轮的波动之内），每次分配 3.8 MB 对 labelize@wasm 的 14 KB，常驻 0.2 MB 对 16.4 MB（wazero 编出的模块与实例）；但它原作者已停止维护，与 Labelary 差得更多（0.04%–2.46% 对 0.03%–1.07%），也只画 ZPL——选它就要为 TSPL、EPL 与 ESC/POS 另带 labelize，两份引擎常驻反而更多。go-zpl 与 zpl-forge 生成的标签与 Labelary 差 11.6% 与 10.5%，没通过适配。
+- render-tspl、render-epl、render-escpos 只有 labelize 一条路（ESC/POS 由自己读、排成 TSPL 再交给它），各自的差距记在 ZhijieGears/printcmd#1，留给以后的“字体与多语言排版”共用库。
+- 加载：`labelize` 单位编译 `labelize.wasm` 约 1.21 s、常驻 6.5 MB（`candidates.yaml` 的 `load`）。只生成不预览的项目在配置里写 `{"lazy": ["labelize"]}`，这笔开销推到第一次 render，生成从不碰它；要预览又在意启动的，懒加载把它移到第一次预览（那次请求多 1.2 s），或者以后用 wazero 的编译缓存省掉。
+
+波动：这一轮别的程序占用约 1.83 个核；两轮之间 labelize@wasm 相差约 1%，zebrash 约 6%，原生 labelize 约 5%。耗时的比较只用来确认两者相当，选择不靠它。
 
 跟随的上游：命令照三份手册与 Epson 的命令参考写（`candidates.yaml` 各部分的 `refs`）；渲染器是 labelize（https://github.com/GOODBOY008/labelize），钉在 1.13.0，它每次发布时读发布说明，换上新版本重编 `labelize.wasm`、重跑测试与 Labelary 的像素比较；Labelary 的参照输出在改了 render 的 ZPL 用例时重取。
 
