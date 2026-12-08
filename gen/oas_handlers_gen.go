@@ -377,7 +377,8 @@ func (s *Server) handleGenerateReceiptRequest(args [0]string, argsEscaped bool, 
 // (^PQ) are one page; data of more than 100 labels is unreadable. Commands the renderer does not know
 // are skipped, as printers skip them. The printer's resident fonts are replaced by open fonts of
 // similar metrics, so text looks close to but not exactly like the printed label; bar codes are drawn
-// module for module.
+// module for module. ZPL ^GS draws A, B and C as the registered trademark, copyright and trademark
+// signs; the UL and CSA marks (D and E) are not drawn.
 //
 // POST /render
 func (s *Server) handleRenderRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

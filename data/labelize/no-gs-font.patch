@@ -1,0 +1,33 @@
+diff -ru a/src/assets/mod.rs b/src/assets/mod.rs
+--- a/src/assets/mod.rs	2026-12-08 17:14:26.955263604 +0100
++++ b/src/assets/mod.rs	2026-12-08 17:14:26.983113568 +0100
+@@ -7,7 +7,9 @@
+ pub static FONT_ZERO_SUBSTITUTE: &[u8] = include_bytes!("fonts/RobotoCondensedBoldFont0.ttf");
+ pub static FONT_DEJAVU_SANS_MONO: &[u8] = include_bytes!("fonts/DejaVuSansMono.ttf");
+ pub static FONT_DEJAVU_SANS_MONO_BOLD: &[u8] = include_bytes!("fonts/DejaVuSansMonoBold.ttf");
+-pub static FONT_ZPL_GS: &[u8] = include_bytes!("fonts/ZplGSCustom.ttf");
++// printcmd: the ZPL GS font (fonts/ZplGSCustom.ttf, of unclear provenance) is left out; ^GS draws its symbols
++// from DejaVu Sans Mono (see to_gs_text in parsers/zpl/stored_formats.rs).
++pub static FONT_ZPL_GS: &[u8] = FONT_DEJAVU_SANS_MONO;
+ 
+ /// Dual-width outlines for East Asian bitmap cells. Only inflate the subset
+ /// when a field selects it. Native and WASM consumers use the same bytes.
+diff -ru a/src/parsers/zpl/stored_formats.rs b/src/parsers/zpl/stored_formats.rs
+--- a/src/parsers/zpl/stored_formats.rs	2026-12-08 17:14:26.958783554 +0100
++++ b/src/parsers/zpl/stored_formats.rs	2026-12-08 17:14:26.983352046 +0100
+@@ -317,8 +317,13 @@
+             res.push(c);
+             continue;
+         }
+-        if ('A'..='E').contains(&c) {
+-            res.push(c);
++        // printcmd: ZPL ^GS letters as the symbols they stand for (ZPL II Programming Guide, ^GS): A registered
++        // trademark, B copyright, C trademark; D (UL) and E (CSA) have no open glyph and are not drawn.
++        match c {
++            'A' => res.push('\u{00AE}'),
++            'B' => res.push('\u{00A9}'),
++            'C' => res.push('\u{2122}'),
++            _ => {}
+         }
+         break;
+     }

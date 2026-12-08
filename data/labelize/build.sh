@@ -3,7 +3,8 @@
 # render, to OUT: data/labelize (labelize 1.13.0 with src/lib.rs, Cargo.lock) compiled by Rust 1.99.1 for wasm32-wasip1,
 # offline, from the .crate files of Cargo.lock. data/build runs it with the archives its recipe pins by sha256
 # (the toolchain from https://static.rust-lang.org/dist/, the crates from https://static.crates.io/crates/) and
-# checks the result.
+# checks the result. labelize's ZPL GS font (src/assets/fonts/ZplGSCustom.ttf) is left out: data/labelize/no-gs-font.patch
+# draws ^GS from DejaVu Sans Mono, and the file is deleted before the build.
 set -euo pipefail
 [[ $# -ge 6 ]] || { echo "usage: build.sh OUT RUSTC_TAR CARGO_TAR RUST_STD_HOST_TAR RUST_STD_WASM_TAR CRATE..." >&2; exit 2; }
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -26,6 +27,8 @@ for c in "$@"; do
 	sum="$(sha256sum "$c" | cut -d' ' -f1)"
 	printf '{"files":{},"package":"%s"}' "$sum" >"$work/vendor/$name/.cargo-checksum.json"
 done
+patch -s -p1 -d "$work/vendor/labelize-1.13.0" <"$here/no-gs-font.patch"
+rm "$work/vendor/labelize-1.13.0/src/assets/fonts/ZplGSCustom.ttf"
 cp "$here/Cargo.toml" "$here/Cargo.lock" "$work/src/"
 cp "$here/src/lib.rs" "$work/src/src/"
 cat >"$work/src/.cargo/config.toml" <<CONFIG

@@ -15,7 +15,7 @@ func Recipes() map[string]build.Recipe {
 	return map[string]build.Recipe{
 		"labelize": {File: &build.File{
 			Name: "labelize.wasm", Version: "1.13.0", License: "MIT AND BSD-3-Clause AND Apache-2.0 AND OFL-1.1 AND Bitstream-Vera AND Zlib AND Unicode-3.0 AND BSD-2-Clause",
-			Attribution: "labelize 1.13.0 (https://github.com/GOODBOY008/labelize, MIT AND BSD-3-Clause; its embedded fonts Roboto Condensed (Apache-2.0), DejaVu Sans Mono (Bitstream Vera) and an East Asian bitmap font from GNU Unifont (OFL-1.1)) and the crates of data/labelize/Cargo.lock, built for WebAssembly with Rust 1.99.1 by data/labelize/build.sh",
+			Attribution: "labelize 1.13.0 (https://github.com/GOODBOY008/labelize, MIT AND BSD-3-Clause) without its ZPL GS font (data/labelize/no-gs-font.patch), with its embedded fonts Roboto Condensed (Apache-2.0), DejaVu Sans Mono (Bitstream Vera) and an East Asian bitmap font from GNU Unifont (OFL-1.1), and the crates of data/labelize/Cargo.lock, built for WebAssembly with Rust 1.99.1 by data/labelize/build.sh",
 			Inputs:      append(rustToolchain(), crates()...),
 			Build: func(inputs map[string]string, out string) error {
 				args := []string{"data/labelize/build.sh", out, inputs["rustc"], inputs["cargo"], inputs["rust-std"], inputs["rust-std-wasm32-wasip1"]}
@@ -26,7 +26,7 @@ func Recipes() map[string]build.Recipe {
 				cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
 				return cmd.Run()
 			},
-			SHA256: "7a6130daae2a094260110964ec667218a848c6b08832a7128398be1d05747efd",
+			SHA256: "3bce5978dad50e63e6c07106505108457227939ca4f8ec8eadc02e34d3f5159b",
 		}},
 	}
 }

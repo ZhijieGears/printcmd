@@ -33,10 +33,10 @@
 ## 预览（render）
 
 - 每个值是一份指令数据，每张标签（ZPL 的一个格式、TSPL 的一个 `PRINT`、EPL 的一个 `P`）或一张小票画成一张 1 位 PNG，一个点一个像素。页面大小取数据里写的（ZPL `^PW` `^LL`、TSPL `SIZE`、EPL `q` `Q`），没有时取请求的（默认 4×6 英寸；小票 72 mm 的打印宽度）；`^PQ` 的份数只画一张；一份数据最多 100 张。
-- 渲染器是 labelize 1.13.0（Rust，MIT），编成 WebAssembly 的数据文件 `labelize.wasm`，由 wazero 在进程内运行（`labelize/`、`wasmpool/`；wasmpool 照抄 image 这个 Gear 的）。它不进 Git，照数据包发布：配方在 `data/recipes.go`，钉住 Rust 1.99.1 的工具链与 `data/labelize/Cargo.lock` 的每个 crate 的 sha256，`data/labelize/build.sh` 离线编 `data/labelize/src/lib.rs`（C ABI：`lz_render` 解析一种语言、画出全部标签），结果要等于配方钉住的 sha256（两次构建相同）。本地 `go run ./data/build build labelize <目录>` 编出并放进 gearkit 的缓存，测试从缓存取；发布打标签 `data/labelize/1.13.0`。没装时 render 返回 `gear.data_missing`，生成照常。
+- 渲染器是 labelize 1.13.0（Rust，MIT），编成 WebAssembly 的数据文件 `labelize.wasm`，由 wazero 在进程内运行（`labelize/`、`wasmpool/`；wasmpool 照抄 image 这个 Gear 的）。它不进 Git，照数据包发布：配方在 `data/recipes.go`，钉住 Rust 1.99.1 的工具链与 `data/labelize/Cargo.lock` 的每个 crate 的 sha256，`data/labelize/build.sh` 离线编 `data/labelize/src/lib.rs`（C ABI：`lz_render` 解析一种语言、画出全部标签），结果要等于配方钉住的 sha256（两次构建相同）。编时去掉 labelize 自带的 ZPL GS 字体（来历不明）：`data/labelize/no-gs-font.patch` 让 `^GS` 的 A、B、C 用 DejaVu Sans Mono 画成 ®、©、™，D（UL 标志）与 E（CSA 标志）没有开放的字形、不画（`gs_test.go` 守着）；留下的字体是 Roboto Condensed（Apache-2.0）、DejaVu Sans Mono（Bitstream Vera）与取自 GNU Unifont 的东亚点阵字（OFL-1.1）。本地 `go run ./data/build build labelize <目录>` 编出并放进 gearkit 的缓存，测试从缓存取；发布打标签 `data/labelize/1.13.0`。没装时 render 返回 `gear.data_missing`，生成照常。
 - 加载单位只有 `labelize`（编译 `labelize.wasm`）；实例池最多 `GOMAXPROCS` 个实例，出错的实例丢弃。
 - ESC/POS 由这里读（`ops/render_escpos.go`）：按 Epson 打印机的方式解释命令（代码页表、汉字模式与 UTF-8、字体、倍数、加粗、下划线、反白、对齐、1/6 英寸行距、条码、QR、光栅图、切纸），排成一张纸宽的 TSPL 标签交给 labelize：每个字符一条 `TEXT`，窄字符用点阵字体 2，宽字符用 `TSS24.BF2`（labelize 只在 TSPL 的亚洲字体里有中日韩字形），切纸处画一条虚线。
-- 已知的差距（都在 labelize 的那一侧；改进由维护者定，见“候选与选择”）：ZPL 里的中日韩文字画不出（它的 ZPL 字体没有这些字形，Labelary 也画不出字体 0 的汉字）；TSPL 的字体 0 与 *.TTF 被当成点阵字体 1 画，字号差几倍；EPL 的 `I` 代码页不认，8 位的字符丢失；24 点的东亚点阵字笔画断开；TSPL 的 Code 93 与 Codabar 不画（ESC/POS 的这两种因此也不画）。
+- 已知的差距（都在 labelize 的那一侧；改进由维护者定，见“候选与选择”）：ZPL 里的中日韩文字画不出（它的 ZPL 字体没有这些字形，Labelary 也画不出字体 0 的汉字）；TSPL 的字体 0 与 *.TTF 被当成点阵字体 1 画，字号差几倍；EPL 的 `I` 代码页不认，8 位的字符丢失；24 点的东亚点阵字笔画断开；TSPL 的 Code 93 与 Codabar 不画（ESC/POS 的这两种因此也不画）；ZPL `^GS` 的 UL 与 CSA 标志不画。
 
 ## 用例怎样核对
 
