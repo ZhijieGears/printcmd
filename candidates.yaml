@@ -1,0 +1,6 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "标签指令生成：ZPL、TSPL、EPL": []
+  "小票指令生成：ESC/POS（多语言编码、二维码、切纸）": []
+  "打印指令预览渲染（ZPL 等转图片，给用户看打印预览）": []
