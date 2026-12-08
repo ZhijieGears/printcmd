@@ -123,7 +123,7 @@ func (w *zplWriter) barcode(p *Problems, i int, e gen.LabelElement, o string) {
 	}
 	h := e.Height.Value
 	var cmd string
-	switch Symbology(e.Symbology.Value) { //nolint:exhaustive // barData passes only the symbologies of the contract, every one a case
+	switch Symbology(e.Symbology.Value) {
 	case Code128:
 		// ^BC mode A: the printer chooses the subsets; ">" starts an invocation code, so a ">" is written ">0" (《ZPL II Programming Guide》).
 		cmd = fmt.Sprintf("^BC%s,%d,%s,N,N,A", o, h, hr)

@@ -426,4 +426,4 @@ func (s *receiptState) image(p *Problems, i int, b gen.ReceiptBlock) {
 }
 
 // u8 is a parameter byte: contract/openapi.yaml bounds every value passed here to 0 to 255, or it is half of a byte pair.
-func u8(n int) byte { return byte(n & 0xFF) } //nolint:gosec // masked to one byte
+func u8(n int) byte { return byte(n & 0xFF) }
