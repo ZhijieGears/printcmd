@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "note": "zpl: ^PW and ^LL give the page",
+      "pages": [
+        {
+          "height": 200,
+          "width": 400
+        }
+      ],
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=329",
+      "valid": true,
+      "value": "XlhBCl5DSTI4Cl5QVzQwMApeTEwyMDAKXk1OWQpeRk8xMCwyMF5BME4sMzAsMzBeRkRTZcOxb3IgTXXDsW96XkZTCl5CWTIsMy4wLDYwCl5GTzEwLDgwXkJDTiw2MCxZLE4sTixBXkZEQUJDLTEyM15GUwpeUFExCl5YWgo="
+    },
+    {
+      "note": "zpl: text, Code 128, QR Code in byte mode, box, line and EAN-13 as generateLabel writes them",
+      "pages": [
+        {
+          "height": 400,
+          "width": 600
+        }
+      ],
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=329",
+      "valid": true,
+      "value": "XlhBCl5DSTI4Cl5QVzYwMApeTEw0MDAKXk1OWQpeRk8yMCwyMF5BME4sNDAsNDBeRkRIb2xhLCBzZcOxb3IgTXXDsW96XkZTCl5GTzIwLDcwXkEwTiwzMCwzMF5GRFByaWNlOiAxMiw1MCDigqxeRlMKXkJZMiwzLjAsODAKXkZPMjAsMTIwXkJDTiw4MCxZLE4sTixBXkZEQUJDLTEyMzQ1XkZTCl5GTzM4MCwyMF5CUU4sMiw1LE1eRkRNTSxCMDAyNmh0dHBzOi8vZXhhbXBsZS5jb20v5Lit5paHXkZTCl5GTzUsNV5HQjU5MCwzOTAsMyxCLDBeRlMKXkZPMjAsMjUwXkdCNTYwLDIsMixCLDBeRlMKXkJZMiwzLjAsNjAKXkZPMjAsMjcwXkJFTiw2MCxZLE5eRkQ0MDA2MzgxMzMzOTNeRlMKXlBRMQpeWFoK"
+    },
+    {
+      "note": "zpl: without ^PW and ^LL the page is 4 by 6 inches",
+      "pages": [
+        {
+          "height": 1218,
+          "width": 812
+        }
+      ],
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=294",
+      "valid": true,
+      "value": "XlhBXkZPNTAsNTBeQTBOLDQwLDQwXkZEU2hpcCB0b15GU15YWg=="
+    },
+    {
+      "note": "zpl: 300 dpi, two formats are two pages, ^PQ copies one",
+      "pages": [
+        {
+          "height": 300,
+          "width": 600
+        },
+        {
+          "height": 300,
+          "width": 600
+        }
+      ],
+      "params": {
+        "dpi": 300,
+        "height": 300,
+        "language": "zpl",
+        "width": 600
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=324",
+      "valid": true,
+      "value": "XlhBXkZPMTAsMTBeQTBOLDQwLDQwXkZEdW5vXkZTXlBRNV5YWl5YQV5GTzEwLDEwXkEwTiw0MCw0MF5GRGRvc15GU15YWg=="
+    },
+    {
+      "note": "tspl: SIZE in dots gives the page",
+      "pages": [
+        {
+          "height": 240,
+          "width": 400
+        }
+      ],
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=19",
+      "valid": true,
+      "value": "U0laRSA0MDAgZG90LDI0MCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNClRFWFQgMTAsMTAsIjMiLDAsMSwxLCJIb2xhIg0KQkFSQ09ERSAxMCw2MCwiMTI4Iiw2MCwyLDAsMiwyLCJBQkMtMTIzIg0KUFJJTlQgMQ0K"
+    },
+    {
+      "note": "epl: q and Q give the page",
+      "pages": [
+        {
+          "height": 240,
+          "width": 400
+        }
+      ],
+      "params": {
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=137",
+      "valid": true,
+      "value": "Ck4KcTQwMApRMjQwLDI0Ckk4LDAsMDAxCkExMCwxMCwwLDMsMSwxLE4sIkhvbGEiCkIxMCw2MCwwLDEsMiwyLDYwLEIsIkFCQy0xMjMiClAxCg=="
+    },
+    {
+      "note": "escpos: two lines at the default line spacing of 1/6 inch on 72 mm of paper",
+      "pages": [
+        {
+          "height": 68,
+          "width": 576
+        }
+      ],
+      "params": {
+        "language": "escpos"
+      },
+      "problems": [],
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_2.html",
+      "valid": true,
+      "value": "G0BIb2xhCkFkaaJzCg=="
+    },
+    {
+      "note": "zpl: data without a label format",
+      "pages": [],
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "problem": "unreadable"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=370",
+      "valid": false,
+      "value": "aGVsbG8="
+    },
+    {
+      "note": "zpl: not base64",
+      "pages": [],
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "problem": "unreadable"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=370",
+      "valid": false,
+      "value": "%%%"
+    },
+    {
+      "note": "escpos: nothing printable",
+      "pages": [],
+      "params": {
+        "language": "escpos"
+      },
+      "problems": [
+        {
+          "problem": "unreadable"
+        }
+      ],
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_atsign.html",
+      "valid": false,
+      "value": "G0A="
+    }
+  ],
+  "echo": [
+    "pages.png"
+  ],
+  "operation": "render"
+}

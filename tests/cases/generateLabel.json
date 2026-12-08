@@ -1,0 +1,1349 @@
+{
+  "cases": [
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEwyMDAKXk1OWQpeRk8xMCwyMF5BME4sMzAsMzBeRkRTZcOxb3IgTXXDsW96LCAxMiw1MCDigqxeRlMKXlBRMQpeWFoK",
+      "label": {
+        "elements": [
+          {
+            "height": 30,
+            "text": "Señor Muñoz, 12,50 €",
+            "type": "text",
+            "x": 10,
+            "y": 20
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "zpl: Spanish text in font 0 under ^CI28",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=60",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEwyMDAKXk1OWQpeRk8wLDBeQTBOLDIwLDE1XkZIXkZEYV81RWJfN0VjXzVGZF5GUwpeUFExCl5YWgo=",
+      "label": {
+        "elements": [
+          {
+            "height": 20,
+            "text": "a^b~c_d",
+            "type": "text",
+            "width": 15,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "zpl: ^ ~ and _ in field data are written as hex escapes under ^FH",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=193",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEwzMDAKXk1OWQpeRk81MCwxMF5BQFIsNDAsNDAsRTpTSU1TVU4uVFRGXkZE5Lit5paH5qCH562+XkZTCl5QUTEKXlhaCg==",
+      "label": {
+        "elements": [
+          {
+            "font": "E:SIMSUN.TTF",
+            "height": 40,
+            "rotation": 90,
+            "text": "中文标签",
+            "type": "text",
+            "x": 50,
+            "y": 10
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "zpl: Chinese text in a stored font by name with ^A@, rotated 90 degrees",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=62",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "height": 30,
+            "text": "价格 Precio",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "zpl: Chinese text without a font",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "detail": "价",
+          "element": 0,
+          "problem": "font_required"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=60",
+      "valid": false
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "font": "E:ARIAL.TTF",
+            "height": 30,
+            "text": "שלום",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "zpl: Hebrew is not written yet",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "detail": "ש",
+          "element": 0,
+          "problem": "script"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=155",
+      "valid": false
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEwzMDAKXk1OWQpeRk8wLDBeQTBOLDMwLDMwXkZCMzAwLDIsNCxDLDBeRkRFbnbDrW8gdXJnZW50ZSBhIE1hZHJpZF5GUwpeUFExCl5YWgo=",
+      "label": {
+        "elements": [
+          {
+            "align": "center",
+            "block_width": 300,
+            "height": 30,
+            "line_spacing": 4,
+            "max_lines": 2,
+            "text": "Envío urgente a Madrid",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "zpl: a text block of two centred lines with ^FB",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=186",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzYwMApeTEwzMDAKXk1OWQpeQlkyLDMuMCw4MApeRk8yMCwzMF5CQ04sODAsWSxOLE4sQV5GREE+MEItMTIzXkZTCl5QUTEKXlhaCg==",
+      "label": {
+        "elements": [
+          {
+            "data": "A>B-123",
+            "height": 80,
+            "symbology": "code128",
+            "type": "barcode",
+            "x": 20,
+            "y": 30
+          }
+        ],
+        "height": 300,
+        "width": 600
+      },
+      "note": "zpl: Code 128 in automatic mode, a > written >0",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=94",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzYwMApeTEwzMDAKXk1OWQpeQlkzLDMuMCwxMDAKXkZPMjAsMzBeQkNOLDEwMCxZLE4sTixEXkZEKDAwKTA4NDEyMzQ1Njc4OTAxMjM0NSgxMClMT1Q3XkZTCl5QUTEKXlhaCg==",
+      "label": {
+        "elements": [
+          {
+            "data": "(00)084123456789012345(10)LOT7",
+            "height": 100,
+            "module": 3,
+            "symbology": "gs1-128",
+            "type": "barcode",
+            "x": 20,
+            "y": 30
+          }
+        ],
+        "height": 300,
+        "width": 600
+      },
+      "note": "zpl: GS1-128 in UCC/EAN mode D with the AIs in brackets",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=94",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEwyMDAKXk1OWQpeQlkyLDMuMCw2MApeRk8xMCwxMF5CRU4sNjAsTixOXkZEODQxMjM0NTY3ODkwXkZTCl5QUTEKXlhaCg==",
+      "label": {
+        "elements": [
+          {
+            "data": "8412345678905",
+            "height": 60,
+            "human_readable": false,
+            "symbology": "ean-13",
+            "type": "barcode",
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "zpl: EAN-13 given with its check digit, written without it (^BE adds it)",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=109",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "data": "8412345678901",
+            "height": 60,
+            "symbology": "ean-13",
+            "type": "barcode",
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "zpl: an EAN-13 check digit that does not match",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "detail": "8412345678901",
+          "element": 0,
+          "problem": "data"
+        }
+      ],
+      "source": "https://www.gs1.org/services/how-calculate-check-digit-manually",
+      "valid": false
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzgwMApeTEw2MDAKXk1OWQpeQlkyLDIuNSw1MApeRk8xMCwxMF5CM04sTiw1MCxZLE5eRkRDT0RFLTM5XkZTCl5CWTIsMy4wLDUwCl5GTzEwLDEwMF5CMk4sNTAsWSxOLE5eRkQxMjM0NTY3OF5GUwpeQlkzLDMuMCw1MApeRk8xMCwyMDBeQktOLE4sNTAsWSxOLEEsQl5GRDQwMTU2XkZTCl5CWTIsMy4wLDUwCl5GTzEwLDMwMF5CQUksNTAsWSxOLE5eRkRDb2RlLTkzXkZTCl5CWTIsMy4wLDUwCl5GTzEwLDQwMF5CVU4sNTAsWSxOLFleRkQwMzYwMDAyOTE0NV5GUwpeQlkyLDMuMCw1MApeRk8zMDAsNDAwXkI4Tiw1MCxZLE5eRkQ5NjM4NTA3XkZTCl5QUTEKXlhaCg==",
+      "label": {
+        "elements": [
+          {
+            "data": "CODE-39",
+            "height": 50,
+            "ratio": 2.5,
+            "symbology": "code39",
+            "type": "barcode",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "data": "12345678",
+            "height": 50,
+            "symbology": "itf",
+            "type": "barcode",
+            "x": 10,
+            "y": 100
+          },
+          {
+            "data": "A40156B",
+            "height": 50,
+            "module": 3,
+            "symbology": "codabar",
+            "type": "barcode",
+            "x": 10,
+            "y": 200
+          },
+          {
+            "data": "Code-93",
+            "height": 50,
+            "rotation": 180,
+            "symbology": "code93",
+            "type": "barcode",
+            "x": 10,
+            "y": 300
+          },
+          {
+            "data": "03600029145",
+            "height": 50,
+            "symbology": "upc-a",
+            "type": "barcode",
+            "x": 10,
+            "y": 400
+          },
+          {
+            "data": "96385074",
+            "height": 50,
+            "symbology": "ean-8",
+            "type": "barcode",
+            "x": 300,
+            "y": 400
+          }
+        ],
+        "height": 600,
+        "width": 800
+      },
+      "note": "zpl: Code 39 with a 2.5 ratio, ITF and Codabar with start and stop as ^BK parameters",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=118",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzgwMApeTEw2MDAKXk1OWQpeRk8xMCwxMF5CUU4sMiw0LFFeRkRRQSxodHRwczovL2V4YW1wbGUuY29tL2VzXkZTCl5GTzMwMCwxMF5CWE4sNSwyMDAsLCwsYF5GSF5GRFBFRElETy0xXzdFMl5GUwpeQlkyCl5GTzEwLDMwMF5CN04sNiwzLDReRkRQREY0MTcgREFUQV5GUwpeUFExCl5YWgo=",
+      "label": {
+        "elements": [
+          {
+            "data": "https://example.com/es",
+            "ecc": "Q",
+            "module": 4,
+            "type": "qr",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "data": "PEDIDO-1~2",
+            "module": 5,
+            "type": "datamatrix",
+            "x": 300,
+            "y": 10
+          },
+          {
+            "columns": 4,
+            "data": "PDF417 DATA",
+            "height": 6,
+            "security": 3,
+            "type": "pdf417",
+            "x": 10,
+            "y": 300
+          }
+        ],
+        "height": 600,
+        "width": 800
+      },
+      "note": "zpl: QR Code of ASCII data in automatic input, Data Matrix and PDF417",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=128",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEw0MDAKXk1OWQpeRk8wLDBeQlFOLDIsNCxNXkZETU0sQjAwMTHorqLljZUgTsK6NV5GUwpeUFExCl5YWgo=",
+      "label": {
+        "elements": [
+          {
+            "data": "订单 Nº5",
+            "type": "qr",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 400,
+        "width": 400
+      },
+      "note": "zpl: QR Code of UTF-8 data in manual byte mode with the byte count",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=128",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "data": "x",
+            "rotation": 90,
+            "type": "qr",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 400,
+        "width": 400
+      },
+      "note": "zpl: a rotated QR Code (^BQ is always normal)",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "detail": "rotation",
+          "element": 0,
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=128",
+      "valid": false
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzQwMApeTEwzMDAKXk1OTQpeRk81LDVeR0IzOTAsMjkwLDQsQiwwXkZTCl5GTzEwLDEwXkdCNTAsMjAsMjAsQiwwXkZTCl5GTzIwLDEwMF5HQjI4MCwzLDMsQiwwXkZTCl5GTzIwLDE1MF5HRDEwMCwxMDAsMixCLExeRlMKXkZPMjAsMTUwXkdEMTAwLDEwMCwxLEIsUl5GUwpeRk8yMDAsMTUwXkdFMTIwLDgwLDIsQl5GUwpeUFEzCl5YWgo=",
+      "label": {
+        "copies": 3,
+        "elements": [
+          {
+            "height": 290,
+            "thickness": 4,
+            "type": "box",
+            "width": 390,
+            "x": 5,
+            "y": 5
+          },
+          {
+            "height": 20,
+            "thickness": 30,
+            "type": "box",
+            "width": 50,
+            "x": 10,
+            "y": 10
+          },
+          {
+            "thickness": 3,
+            "type": "line",
+            "x": 300,
+            "x2": 20,
+            "y": 100,
+            "y2": 100
+          },
+          {
+            "thickness": 2,
+            "type": "line",
+            "x": 20,
+            "x2": 120,
+            "y": 150,
+            "y2": 250
+          },
+          {
+            "type": "line",
+            "x": 20,
+            "x2": 120,
+            "y": 250,
+            "y2": 150
+          },
+          {
+            "height": 80,
+            "thickness": 2,
+            "type": "ellipse",
+            "width": 120,
+            "x": 200,
+            "y": 150
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "zpl: box, filled box, horizontal and diagonal lines, ellipse on black mark media, 3 copies",
+      "params": {
+        "language": "zpl",
+        "media": "mark"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=210",
+      "valid": true
+    },
+    {
+      "data": "XlhBCl5DSTI4Cl5QVzEwMApeTEwxMDAKXk1OTgpeRk80LDZeR0ZBLDQsNCwyLEFBODBENTAwXkZTCl5QUTEKXlhaCg==",
+      "label": {
+        "elements": [
+          {
+            "image": "iVBORw0KGgoAAAANSUhEUgAAAAkAAAACCAAAAACvPakPAAAAIUlEQVR4nAAUAOv/AgD/AP8A/wD/AAAAAP8A/wD/AP8DAEvwB/tJZKlaAAAAAElFTkSuQmCC",
+            "type": "image",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "height": 100,
+        "width": 100
+      },
+      "note": "zpl: a 9 by 2 image as ^GF hexadecimal rows, dark pixels set",
+      "params": {
+        "language": "zpl",
+        "media": "continuous"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=215",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "text": "x",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "data": "1",
+            "height": 10,
+            "type": "barcode",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "zpl: a text without height and a bar code without symbology",
+      "params": {
+        "language": "zpl"
+      },
+      "problems": [
+        {
+          "detail": "height",
+          "element": 0,
+          "problem": "missing"
+        },
+        {
+          "detail": "symbology",
+          "element": 1,
+          "problem": "missing"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/zebra/manuals/printers/common/programming/zpl-zbi2-pm-en.pdf#page=60",
+      "valid": false
+    },
+    {
+      "data": "U0laRSA0MDAgZG90LDI0MCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNClRFWFQgMTAsMjAsIjAiLDAsMTEsMTEsIlBlZHJvIFxbIl1QZXBlXFsiXSBOw7rDsWV6Ig0KUFJJTlQgMQ0K",
+      "label": {
+        "elements": [
+          {
+            "height": 30,
+            "text": "Pedro \"Pepe\" Núñez",
+            "type": "text",
+            "x": 10,
+            "y": 20
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "tspl: Spanish text in font 0 sized in points, UTF-8 code page, 3 mm gap",
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=132",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA2MDAgZG90LDQwMCBkb3QNCkdBUCAzNiBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNClRFWFQgMTAsMzAwLCIzIiwyNzAsMiwyLCJMT1RFIDQyIg0KVEVYVCAxMDAsMjAsIlJPTUFOLlRURiIsMCwxMiwxMiwiSG9sYSINClBSSU5UIDENCg==",
+      "label": {
+        "elements": [
+          {
+            "font": "3",
+            "height": 48,
+            "rotation": 270,
+            "text": "LOTE 42",
+            "type": "text",
+            "x": 10,
+            "y": 300
+          },
+          {
+            "font": "ROMAN.TTF",
+            "height": 50,
+            "text": "Hola",
+            "type": "text",
+            "x": 100,
+            "y": 20
+          }
+        ],
+        "height": 400,
+        "width": 600
+      },
+      "note": "tspl: fixed pitch font 3 multiplied to 48 dots, rotated 270; ROMAN.TTF at 300 dpi",
+      "params": {
+        "dpi": 300,
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=132",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA0MDAgZG90LDI0MCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIDkzNg0KQ0xTDQpURVhUIDEwLDEwLCJUU1MyNC5CRjIiLDAsMiwyLCLW0M7EIg0KUFJJTlQgMQ0K",
+      "label": {
+        "elements": [
+          {
+            "font": "TSS24.BF2",
+            "height": 48,
+            "text": "中文",
+            "type": "text",
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "tspl: Chinese in GBK with the Asian font TSS24.BF2 doubled",
+      "params": {
+        "encoding": "gbk",
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=42",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "height": 24,
+            "text": "中文",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "tspl: Chinese without a font",
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [
+        {
+          "detail": "中",
+          "element": 0,
+          "problem": "font_required"
+        }
+      ],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=132",
+      "valid": false
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "height": 24,
+            "text": "Precio 5 €",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "tspl: a character code page 850 lacks, rejected",
+      "params": {
+        "encoding": "cp850",
+        "language": "tspl"
+      },
+      "problems": [
+        {
+          "detail": "€",
+          "element": 0,
+          "problem": "unencodable"
+        }
+      ],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=42",
+      "valid": false
+    },
+    {
+      "data": "U0laRSA0MDAgZG90LDI0MCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIDg1MA0KQ0xTDQpURVhUIDAsMCwiMCIsMCw5LDksIkGkbyA1ID8iDQpQUklOVCAxDQo=",
+      "label": {
+        "elements": [
+          {
+            "height": 24,
+            "text": "Año 5 €",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "tspl: a character code page 850 lacks, replaced by ?",
+      "params": {
+        "encoding": "cp850",
+        "language": "tspl",
+        "unencodable": "replace"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=42",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA0MDAgZG90LDI0MCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNCkJMT0NLIDAsMCwyMDAsNTIsIjAiLDAsOSw5LDQsMywiQ2FsbGUgTWF5b3IgMSwgTWFkcmlkIg0KUFJJTlQgMQ0K",
+      "label": {
+        "elements": [
+          {
+            "align": "right",
+            "block_width": 200,
+            "height": 24,
+            "line_spacing": 4,
+            "max_lines": 2,
+            "text": "Calle Mayor 1, Madrid",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "tspl: a right-aligned BLOCK of two lines",
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=136",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA4MDAgZG90LDYwMCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNCkJBUkNPREUgMTAsMTAsIjEyOCIsNjAsMiwwLDIsMiwiQUJDLTEyMyINCkJBUkNPREUgMTAsMTAwLCIzOSIsNjAsMiwwLDMsOSwiQ09ERTM5Ig0KQkFSQ09ERSAxMCwyMDAsIkVBTjEzIiw2MCwwLDAsMiwyLCI4NDEyMzQ1Njc4OTAiDQpCQVJDT0RFIDEwLDMwMCwiMjUiLDYwLDIsMCwyLDUsIjEyMzQiDQpQUklOVCAxDQo=",
+      "label": {
+        "elements": [
+          {
+            "data": "ABC-123",
+            "height": 60,
+            "symbology": "code128",
+            "type": "barcode",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "data": "CODE39",
+            "height": 60,
+            "module": 3,
+            "symbology": "code39",
+            "type": "barcode",
+            "x": 10,
+            "y": 100
+          },
+          {
+            "data": "841234567890",
+            "height": 60,
+            "human_readable": false,
+            "symbology": "ean-13",
+            "type": "barcode",
+            "x": 10,
+            "y": 200
+          },
+          {
+            "data": "1234",
+            "height": 60,
+            "ratio": 2.5,
+            "symbology": "itf",
+            "type": "barcode",
+            "x": 10,
+            "y": 300
+          }
+        ],
+        "height": 600,
+        "width": 800
+      },
+      "note": "tspl: Code 128, Code 39 at ratio 3, EAN-13 and ITF with human readable text centred",
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=74",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA4MDAgZG90LDMwMCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNCkJBUkNPREUgMTAsMTAsIjEyOE0iLDgwLDIsMCwyLDIsIiExMDUhMTAyMTBBQjEyITEwMjAxMDg0MTIzNDU2Nzg5MDUiDQpQUklOVCAxDQo=",
+      "label": {
+        "elements": [
+          {
+            "data": "(10)AB12(01)08412345678905",
+            "height": 80,
+            "symbology": "gs1-128",
+            "type": "barcode",
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "height": 300,
+        "width": 800
+      },
+      "note": "tspl: GS1-128 as 128M with !105 start C and !102 FNC1 after the variable length AI",
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=74",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA2MDAgZG90LDQwMCBkb3QNCkJMSU5FIDE2IGRvdCwwIGRvdA0KQ09ERVBBR0UgVVRGLTgNCkNMUw0KUVJDT0RFIDEwLDEwLEgsNSxBLDkwLCJodHRwczovL2V4YW1wbGUuY29tL+S4reaWhyINCkRNQVRSSVggMzAwLDEwLDMwMCwzOTAseDQscjAsIkRNLTEiDQpQREY0MTcgMTAsMjUwLDU5MCwxNTAsMCxXMyxIOSxFMiwiUERGIg0KUFJJTlQgMQ0K",
+      "label": {
+        "elements": [
+          {
+            "data": "https://example.com/中文",
+            "ecc": "H",
+            "module": 5,
+            "rotation": 90,
+            "type": "qr",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "data": "DM-1",
+            "type": "datamatrix",
+            "x": 300,
+            "y": 10
+          },
+          {
+            "data": "PDF",
+            "height": 9,
+            "module": 3,
+            "security": 2,
+            "type": "pdf417",
+            "x": 10,
+            "y": 250
+          }
+        ],
+        "height": 400,
+        "width": 600
+      },
+      "note": "tspl: QR Code, Data Matrix and PDF417 with their options, on black mark media",
+      "params": {
+        "gap": 16,
+        "language": "tspl",
+        "media": "mark"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=114",
+      "valid": true
+    },
+    {
+      "data": "U0laRSA0MDAgZG90LDMwMCBkb3QNCkdBUCAwLDANCkNPREVQQUdFIFVURi04DQpDTFMNCkJPWCA1LDUsMzk1LDI5NSwzDQpCQVIgMjAsMjAsNDAsMTANCkJBUiAyMDAsNTAsMiwyMDANCkRJQUdPTkFMIDIwLDUwLDEyMCwxNTAsMg0KRUxMSVBTRSAyNTAsMTAwLDEwMCw2MCwyDQpQUklOVCAyDQo=",
+      "label": {
+        "copies": 2,
+        "elements": [
+          {
+            "height": 290,
+            "thickness": 3,
+            "type": "box",
+            "width": 390,
+            "x": 5,
+            "y": 5
+          },
+          {
+            "height": 10,
+            "thickness": 5,
+            "type": "box",
+            "width": 40,
+            "x": 20,
+            "y": 20
+          },
+          {
+            "thickness": 2,
+            "type": "line",
+            "x": 200,
+            "x2": 200,
+            "y": 250,
+            "y2": 50
+          },
+          {
+            "thickness": 2,
+            "type": "line",
+            "x": 20,
+            "x2": 120,
+            "y": 50,
+            "y2": 150
+          },
+          {
+            "height": 60,
+            "thickness": 2,
+            "type": "ellipse",
+            "width": 100,
+            "x": 250,
+            "y": 100
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "tspl: box, filled bar, vertical line, diagonal and ellipse on continuous media, 2 copies",
+      "params": {
+        "language": "tspl",
+        "media": "continuous"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=88",
+      "valid": true
+    },
+    {
+      "data": "U0laRSAxMDAgZG90LDEwMCBkb3QNCkdBUCAyNCBkb3QsMCBkb3QNCkNPREVQQUdFIFVURi04DQpDTFMNCkJJVE1BUCA0LDYsMiwyLDAsVX8q/w0KUFJJTlQgMQ0K",
+      "label": {
+        "elements": [
+          {
+            "image": "iVBORw0KGgoAAAANSUhEUgAAAAkAAAACCAAAAACvPakPAAAAIUlEQVR4nAAUAOv/AgD/AP8A/wD/AAAAAP8A/wD/AP8DAEvwB/tJZKlaAAAAAElFTkSuQmCC",
+            "type": "image",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "height": 100,
+        "width": 100
+      },
+      "note": "tspl: a 9 by 2 image as BITMAP bytes, a 0 bit printing",
+      "params": {
+        "language": "tspl"
+      },
+      "problems": [],
+      "source": "https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=85",
+      "valid": true
+    },
+    {
+      "data": "Ck4KcTQwMApRMjQwLDI0Ckk4LEEsMDAxCkExMCwyMCwwLDMsMiwyLE4sIkHxbyBcIjVcIiCAIgpBMTAsODAsMCw0LDEsMSxOLCJDOlxcZGlyIgpQMQo=",
+      "label": {
+        "elements": [
+          {
+            "height": 40,
+            "text": "Año \"5\" €",
+            "type": "text",
+            "x": 10,
+            "y": 20
+          },
+          {
+            "height": 24,
+            "text": "C:\\dir",
+            "type": "text",
+            "x": 10,
+            "y": 80
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "epl: Spanish text in Windows 1252, the font chosen by height",
+      "params": {
+        "encoding": "windows-1252",
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=43",
+      "valid": true
+    },
+    {
+      "data": "Ck4KcTQwMApRMjQwLDI0Ckk4LDAsMDAxCkEyMDAsMjAsMSwyLDIsMixOLCJOaaRvIgpQMQo=",
+      "label": {
+        "elements": [
+          {
+            "font": "2",
+            "height": 24,
+            "rotation": 90,
+            "text": "Niño",
+            "type": "text",
+            "width": 20,
+            "x": 200,
+            "y": 20
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "epl: code page 437 by default, rotated 90 degrees with a given width",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=112",
+      "valid": true
+    },
+    {
+      "data": "Ck4KcTQwMApRMjQwLDI0CkExMCwxMCwwLDgsMSwxLE4sItbQzsQgQSIKUDEK",
+      "label": {
+        "elements": [
+          {
+            "height": 24,
+            "text": "中文 A",
+            "type": "text",
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "epl: Chinese in GBK with the Asian font 8, no I command",
+      "params": {
+        "encoding": "gbk",
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=31",
+      "valid": true
+    },
+    {
+      "data": "Ck4KcTQwMApRMjQwLDI0Ckk4LDAsMDAxCkExOCwwLDAsMywxLDEsTiwiRW52aW8gYSIKQTAsMjIsMCwzLDEsMSxOLCJNYWRyaWQgaG95IgpQMQo=",
+      "label": {
+        "elements": [
+          {
+            "align": "center",
+            "block_width": 120,
+            "font": "3",
+            "height": 20,
+            "line_spacing": 2,
+            "max_lines": 3,
+            "text": "Envio a Madrid hoy",
+            "type": "text",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 240,
+        "width": 400
+      },
+      "note": "epl: a centred block wrapped here, one A command a line",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=43",
+      "valid": true
+    },
+    {
+      "data": "Ck4KcTgwMApRODAwLDI0Ckk4LDAsMDAxCkIxMCwxMCwwLDEsMiwyLDUwLEIsIkFcIkJcXDEiCkIxMCwxMDAsMCwzLDIsNSw1MCxCLCJBQkMiCkIxMCwyMDAsMCxFMzAsMiwyLDUwLE4sIjg0MTIzNDU2Nzg5MCIKQjEwLDMwMCwxLFVBMCwyLDIsNTAsQiwiMDM2MDAwMjkxNDUiCkIxMCw0MDAsMCwyLDIsNiw1MCxCLCIxMjM0IgpCMTAsNTAwLDAsOSwyLDIsNTAsQiwiQzkzIgpCMTAsNjAwLDAsSywzLDksNTAsQiwiQTEyM0IiClAxCg==",
+      "label": {
+        "elements": [
+          {
+            "data": "A\"B\\1",
+            "height": 50,
+            "symbology": "code128",
+            "type": "barcode",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "data": "ABC",
+            "height": 50,
+            "ratio": 2.5,
+            "symbology": "code39",
+            "type": "barcode",
+            "x": 10,
+            "y": 100
+          },
+          {
+            "data": "841234567890",
+            "height": 50,
+            "human_readable": false,
+            "symbology": "ean-13",
+            "type": "barcode",
+            "x": 10,
+            "y": 200
+          },
+          {
+            "data": "036000291452",
+            "height": 50,
+            "rotation": 90,
+            "symbology": "upc-a",
+            "type": "barcode",
+            "x": 10,
+            "y": 300
+          },
+          {
+            "data": "1234",
+            "height": 50,
+            "symbology": "itf",
+            "type": "barcode",
+            "x": 10,
+            "y": 400
+          },
+          {
+            "data": "C93",
+            "height": 50,
+            "symbology": "code93",
+            "type": "barcode",
+            "x": 10,
+            "y": 500
+          },
+          {
+            "data": "A123B",
+            "height": 50,
+            "module": 3,
+            "symbology": "codabar",
+            "type": "barcode",
+            "x": 10,
+            "y": 600
+          }
+        ],
+        "height": 800,
+        "width": 800
+      },
+      "note": "epl: bar codes: Code 128, Code 39 with its wide bar, EAN-13, UPC-A, ITF, Code 93, Codabar",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=52",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "data": "(01)08412345678905",
+            "height": 50,
+            "symbology": "gs1-128",
+            "type": "barcode",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "epl: GS1-128, whose data format the guide does not give",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [
+        {
+          "detail": "gs1-128",
+          "element": 0,
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=52",
+      "valid": false
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "data": "841234567890",
+            "height": 50,
+            "module": 1,
+            "symbology": "ean-13",
+            "type": "barcode",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 200,
+        "width": 400
+      },
+      "note": "epl: an EAN-13 narrow bar outside 2 to 4 dots",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [
+        {
+          "detail": "module",
+          "element": 0,
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=52",
+      "valid": false
+    },
+    {
+      "data": "Ck4KcTYwMApRNDAwLEIyMCwwCkk4LDAsMDAxCmIxMCwxMCxRLG0yLHM0LGVMLCJzYXkgXCJoaVwiIgpiMzAwLDEwLEQsaDYsIkRNLTEiCmIxMCwyNTAsUCw1OTAsMTUwLGYwLHgzLHk5LHMyLCJQREYiClAxCg==",
+      "label": {
+        "elements": [
+          {
+            "data": "say \"hi\"",
+            "ecc": "L",
+            "module": 4,
+            "type": "qr",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "data": "DM-1",
+            "module": 6,
+            "type": "datamatrix",
+            "x": 300,
+            "y": 10
+          },
+          {
+            "data": "PDF",
+            "height": 9,
+            "module": 3,
+            "security": 2,
+            "type": "pdf417",
+            "x": 10,
+            "y": 250
+          }
+        ],
+        "height": 400,
+        "width": 600
+      },
+      "note": "epl: QR Code, Data Matrix and PDF417 on black mark media",
+      "params": {
+        "gap": 20,
+        "language": "epl",
+        "media": "mark"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=83",
+      "valid": true
+    },
+    {
+      "data": "Ck4KcTQwMApRMzAwLDAKSTgsMCwwMDEKWDUsNSwzLDM5NSwyOTUKTE8yMCwyMCw0MCwxMApMTzIwLDEwMCwyODAsMgpMUzIwLDE1MCwzLDEyMCwyNTAKUDQK",
+      "label": {
+        "copies": 4,
+        "elements": [
+          {
+            "height": 290,
+            "thickness": 3,
+            "type": "box",
+            "width": 390,
+            "x": 5,
+            "y": 5
+          },
+          {
+            "height": 10,
+            "thickness": 5,
+            "type": "box",
+            "width": 40,
+            "x": 20,
+            "y": 20
+          },
+          {
+            "thickness": 2,
+            "type": "line",
+            "x": 20,
+            "x2": 300,
+            "y": 100,
+            "y2": 100
+          },
+          {
+            "thickness": 3,
+            "type": "line",
+            "x": 20,
+            "x2": 120,
+            "y": 150,
+            "y2": 250
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "epl: box, filled box, lines and diagonal on continuous media, 4 copies",
+      "params": {
+        "language": "epl",
+        "media": "continuous"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=168",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "height": 50,
+            "type": "ellipse",
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 300,
+        "width": 400
+      },
+      "note": "epl: an ellipse, which EPL2 cannot draw",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [
+        {
+          "detail": "ellipse",
+          "element": 0,
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=168",
+      "valid": false
+    },
+    {
+      "data": "Ck4KcTEwMApRMTAwLDI0Ckk4LDAsMDAxCkdXNCw2LDIsMixVfyr/ClAxCg==",
+      "label": {
+        "elements": [
+          {
+            "image": "iVBORw0KGgoAAAANSUhEUgAAAAkAAAACCAAAAACvPakPAAAAIUlEQVR4nAAUAOv/AgD/AP8A/wD/AAAAAP8A/wD/AP8DAEvwB/tJZKlaAAAAAElFTkSuQmCC",
+            "type": "image",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "height": 100,
+        "width": 100
+      },
+      "note": "epl: a 9 by 2 image as GW bytes, a 0 bit printing",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=110",
+      "valid": true
+    },
+    {
+      "label": {
+        "elements": [
+          {
+            "image": "iVBORw0KGgoAAAANSUhEUgAAAAkAAAACCAAAAACvPakPAAAAIUlEQVR4nAAUAOv/AgD/AP8A/wD/AAAAAP8A/wD/AP8DAEvwB/tJZKlaAAAAAElFTkSuQmCC",
+            "type": "image",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "height": 100,
+        "width": 8
+      },
+      "note": "epl: an image wider than the label",
+      "params": {
+        "language": "epl"
+      },
+      "problems": [
+        {
+          "detail": "9x2",
+          "element": 0,
+          "problem": "pixels"
+        }
+      ],
+      "source": "https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/epl2-pm-en.pdf#page=110",
+      "valid": false
+    }
+  ],
+  "operation": "generateLabel"
+}

@@ -1,0 +1,480 @@
+{
+  "cases": [
+    {
+      "data": "G0AbRQEdIREbYQFQZaRhbGFyYQo=",
+      "note": "escpos: Spanish in code table 0 (PC437), centred, emphasized, double width and height",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "align": "center",
+            "bold": true,
+            "height_scale": 2,
+            "text": "Peñalara",
+            "type": "text",
+            "width_scale": 2
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": true
+    },
+    {
+      "data": "G0BUb3RhbDogMyw1MCAbdBCACg==",
+      "note": "escpos: the euro sign from WPC1252, table 16",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "Total: 3,50 €",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": true
+    },
+    {
+      "data": "G0AbdA6JmKKeo+KomAobdBGP4KiipeIKG3QSuGmtbGkK",
+      "note": "escpos: Greek from PC737, Cyrillic from PC866, Turkish from PC852",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "Καλημέρα",
+            "type": "text"
+          },
+          {
+            "text": "Привет",
+            "type": "text"
+          },
+          {
+            "text": "Şişli",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": true
+    },
+    {
+      "data": "G0BWaRt0NOrydAo=",
+      "note": "escpos: Vietnamese from WPC1258, ê with a combining dot below",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "Việt",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": true
+    },
+    {
+      "data": "G0AbdAGEoAo=",
+      "note": "escpos: given code tables only",
+      "params": {
+        "code_tables": [
+          {
+            "encoding": "cp866",
+            "table": 1
+          }
+        ]
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "Да",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": true
+    },
+    {
+      "data": "G0AcJtChxrEgQQocLg==",
+      "note": "escpos: Chinese in GB 18030 Kanji mode, left at the end of the receipt",
+      "params": {
+        "multibyte": "gb18030"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "小票 A",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_ampersand.html",
+      "valid": true
+    },
+    {
+      "data": "G0AcJr/JwNYgUGUcLqRhbGFyYQo=",
+      "note": "escpos: Chinese and Spanish in one line, Kanji mode left for a code table character",
+      "params": {
+        "multibyte": "gb18030"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "可乐 Peñalara",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_period.html",
+      "valid": true
+    },
+    {
+      "data": "G0AcJrVvsrwKHC4=",
+      "note": "escpos: traditional Chinese in Big5 Kanji mode",
+      "params": {
+        "multibyte": "big5"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "發票",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_ampersand.html",
+      "valid": true
+    },
+    {
+      "data": "G0AcQwEcJpP6lnsKHC4=",
+      "note": "escpos: Japanese in Shift JIS selected with FS C 1",
+      "params": {
+        "multibyte": "shift_jis"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "日本",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_cc.html",
+      "valid": true
+    },
+    {
+      "data": "G0AcJsfRsdsKHC4=",
+      "note": "escpos: Korean in KS X 1001 (EUC-KR) Kanji mode",
+      "params": {
+        "multibyte": "euc-kr"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "한글",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_ampersand.html",
+      "valid": true
+    },
+    {
+      "data": "G0AcKEMCADAC5Lit5paHIMOxCg==",
+      "note": "escpos: UTF-8 selected with FS ( C function 48",
+      "params": {
+        "multibyte": "utf-8"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "中文 ñ",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_lparen_cc_fn48.html",
+      "valid": true
+    },
+    {
+      "note": "escpos: Chinese without a multibyte encoding",
+      "params": {},
+      "problems": [
+        {
+          "detail": "中",
+          "element": 0,
+          "problem": "unencodable"
+        }
+      ],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "中",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": false
+    },
+    {
+      "data": "G0BBP0IK",
+      "note": "escpos: Chinese without a multibyte encoding, replaced",
+      "params": {
+        "unencodable": "replace"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "A中B",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": true
+    },
+    {
+      "note": "escpos: Arabic is not written yet",
+      "params": {},
+      "problems": [
+        {
+          "detail": "م",
+          "element": 0,
+          "problem": "script"
+        }
+      ],
+      "receipt": {
+        "blocks": [
+          {
+            "text": "مرحبا",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": false
+    },
+    {
+      "data": "G0AcJr/JwNYgICAgICAgICAgICAgICAgICB4MiAgICAzLDUwChwu",
+      "note": "escpos: a row with a wide-character cell and right-aligned cells on 58 mm paper",
+      "params": {
+        "columns": 32,
+        "multibyte": "gb18030"
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "cells": [
+              {
+                "text": "可乐",
+                "width": 20
+              },
+              {
+                "align": "right",
+                "text": "x2",
+                "width": 4
+              },
+              {
+                "align": "right",
+                "text": "3,50",
+                "width": 8
+              }
+            ],
+            "type": "row"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/fs_ampersand.html",
+      "valid": true
+    },
+    {
+      "note": "escpos: a row wider than the line",
+      "params": {
+        "columns": 32
+      },
+      "problems": [
+        {
+          "detail": "cells",
+          "element": 0,
+          "problem": "pixels"
+        }
+      ],
+      "receipt": {
+        "blocks": [
+          {
+            "cells": [
+              {
+                "text": "a",
+                "width": 20
+              },
+              {
+                "text": "b",
+                "width": 20
+              }
+            ],
+            "type": "row"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_lt.html",
+      "valid": false
+    },
+    {
+      "data": "G0AbTQEbLQIdQgFOb3RhChtNABstAB1CAHVubyBkb3MgdHJlcwpjdWF0cm8K",
+      "note": "escpos: font B, 2-dot underline and reverse; words wrapped at 16 columns",
+      "params": {
+        "columns": 16
+      },
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "font": "b",
+            "reverse": true,
+            "text": "Nota",
+            "type": "text",
+            "underline": 2
+          },
+          {
+            "font": "a",
+            "text": "uno dos tres cuatro",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_cb.html",
+      "valid": true
+    },
+    {
+      "data": "G0AdSAIdaFAddwMda0kGe0MMIjhOCh1IAh1oUB13Ax1rSQd7QkFCe3sxChthAR1IAB1oMh13Ah1rQww4NDEyMzQ1Njc4OTAK",
+      "note": "escpos: Code 128 in code set C, in code set B with a brace, EAN-13 centred",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "data": "12345678",
+            "symbology": "code128",
+            "type": "barcode"
+          },
+          {
+            "data": "AB{1",
+            "symbology": "code128",
+            "type": "barcode"
+          },
+          {
+            "align": "center",
+            "data": "8412345678905",
+            "height": 50,
+            "human_readable": false,
+            "module": 2,
+            "symbology": "ean-13",
+            "type": "barcode"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lk.html",
+      "valid": true
+    },
+    {
+      "data": "G0AbYQEdKGsEADFBMgAdKGsDADFDBh0oawMAMUUxHShrGgAxUDBodHRwczovL2V4YW1wbGUuY29tL3IvMR0oawMAMVEwCg==",
+      "note": "escpos: a QR Code, model 2, module 6, level M, centred",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "align": "center",
+            "data": "https://example.com/r/1",
+            "type": "qr"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lparen_lk_fn180.html",
+      "valid": true
+    },
+    {
+      "data": "G0AddjAAAgACAKqA1QAbZAMdVkIAG3ABGfo=",
+      "note": "escpos: a raster image, three feeds, a partial cut and the drawer on pin 5",
+      "params": {},
+      "problems": [],
+      "receipt": {
+        "blocks": [
+          {
+            "image": "iVBORw0KGgoAAAANSUhEUgAAAAkAAAACCAAAAACvPakPAAAAIUlEQVR4nAAUAOv/AgD/AP8A/wD/AAAAAP8A/wD/AP8DAEvwB/tJZKlaAAAAAElFTkSuQmCC",
+            "type": "image"
+          },
+          {
+            "lines": 3,
+            "type": "feed"
+          },
+          {
+            "partial": true,
+            "type": "cut"
+          },
+          {
+            "pin": 5,
+            "type": "drawer"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lv_0.html",
+      "valid": true
+    },
+    {
+      "note": "escpos: a bar code module outside 2 to 6, a QR Code without data, an empty text",
+      "params": {},
+      "problems": [
+        {
+          "detail": "module",
+          "element": 0,
+          "problem": "unsupported"
+        },
+        {
+          "detail": "data",
+          "element": 1,
+          "problem": "missing"
+        },
+        {
+          "detail": "text",
+          "element": 2,
+          "problem": "missing"
+        }
+      ],
+      "receipt": {
+        "blocks": [
+          {
+            "data": "A1",
+            "module": 7,
+            "symbology": "code39",
+            "type": "barcode"
+          },
+          {
+            "type": "qr"
+          },
+          {
+            "text": "",
+            "type": "text"
+          }
+        ]
+      },
+      "source": "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lw.html",
+      "valid": false
+    }
+  ],
+  "operation": "generateReceipt"
+}

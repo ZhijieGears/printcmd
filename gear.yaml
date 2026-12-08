@@ -3,7 +3,10 @@ category: A2
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  generateLabel: {call: request}
+  generateReceipt: {call: request}
+  render: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -11,7 +14,9 @@ config:
     lazy:
       type: array
       items: {type: string}
-      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+      description: >-
+        Units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE): labelize
+        (the renderer of render, labelize.wasm compiled).
     needs:
       type: object
       additionalProperties: false
@@ -22,7 +27,15 @@ config:
         them (gearkit Config.Need).
 health: /healthz
 models: []
-data: []
+data:
+  - name: labelize
+    file: labelize.wasm
+    version: "1.13.0"
+    release: https://github.com/ZhijieGears/printcmd/releases/download/data/labelize/1.13.0/labelize.wasm
+    size: 5804507
+    sha256: 7a6130daae2a094260110964ec667218a848c6b08832a7128398be1d05747efd
+    license: MIT AND BSD-3-Clause AND Apache-2.0 AND OFL-1.1 AND Bitstream-Vera AND Zlib AND Unicode-3.0 AND BSD-2-Clause
+    attribution: "labelize 1.13.0 (https://github.com/GOODBOY008/labelize, MIT AND BSD-3-Clause; its embedded fonts Roboto Condensed (Apache-2.0), DejaVu Sans Mono (Bitstream Vera) and an East Asian bitmap font from GNU Unifont (OFL-1.1)) and the crates of data/labelize/Cargo.lock, built for WebAssembly with Rust 1.99.1 by data/labelize/build.sh"
 provided: []
 services: []
 needs: []

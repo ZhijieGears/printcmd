@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,48 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// GenerateLabel invokes generateLabel operation.
+	//
+	// Each label is a list of elements placed at dot positions from the label's top left corner; the
+	// result is the whole print job for that label: media size and tracking, the elements, the number of
+	// copies. zpl (Zebra ZPL II): text is UTF-8 under ^CI28 with ^FH escapes for ^, ~ and control
+	// characters. tspl (TSC TSPL2): text in the encoding's CODEPAGE, double quotes written as \["]. epl
+	// (Zebra EPL2): text in the encoding's code page (I command); gbk, big5, shift_jis and euc-kr are the
+	// double-byte sets of Asian EPL2 printers, printed with font 8. The printers' built-in fonts hold
+	// Latin, Greek and Cyrillic letters; text with letters of other scripts (Han, Kana, Hangul, Arabic,
+	// Hebrew, Thai and the rest) needs font, the name of a font the printer has (problem font_required
+	// otherwise). Arabic and Hebrew are not written yet (problem script): printers draw characters in the
+	// order they arrive, so right-to-left text has to be reordered and shaped first.
+	//
+	// POST /label/generate
+	GenerateLabel(ctx context.Context, request *LabelRequest) (*GenerateLabelOK, error)
+	// GenerateReceipt invokes generateReceipt operation.
+	//
+	// Each receipt is a list of blocks printed top to bottom: text with alignment and emphasis, rows of
+	// columns, feeds, bar codes and QR codes drawn by the printer, raster images, the paper cut and the
+	// drawer pulse. The result starts with ESC @ (initialize). Text is written character by character in
+	// the first of the printer's code tables (code_tables, selected with ESC t) that holds it, staying in
+	// the current table while it can; characters no table holds are written in the multibyte encoding
+	// (Kanji mode, FS &) when the printer has one. A character that has neither is the problem
+	// unencodable, or a "?" with unencodable: replace. Arabic and Hebrew are not written yet (problem
+	// script). Column widths count characters of font A at width scale 1; East Asian wide characters (UAX
+	// #11 W and F) take two columns.
+	//
+	// POST /receipt/generate
+	GenerateReceipt(ctx context.Context, request *ReceiptRequest) (*GenerateReceiptOK, error)
+	// Render invokes render operation.
+	//
+	// Each value is the command data of one print job in the request's language; escpos reads text through
+	// code_tables and multibyte, as generateReceipt writes it. The result has one page per label (ZPL
+	// ^XA...^XZ formats, TSPL and EPL print commands) or one page for an ESC/POS receipt, as 1-bit PNG
+	// images at the printer's resolution: one pixel per dot, black where the printer would print. Copies
+	// (^PQ) are one page; data of more than 100 labels is unreadable. Commands the renderer does not know
+	// are skipped, as printers skip them. The printer's resident fonts are replaced by open fonts of
+	// similar metrics, so text looks close to but not exactly like the printed label; bar codes are drawn
+	// module for module.
+	//
+	// POST /render
+	Render(ctx context.Context, request *RenderRequest) (*RenderOK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +108,277 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// GenerateLabel invokes generateLabel operation.
+//
+// Each label is a list of elements placed at dot positions from the label's top left corner; the
+// result is the whole print job for that label: media size and tracking, the elements, the number of
+// copies. zpl (Zebra ZPL II): text is UTF-8 under ^CI28 with ^FH escapes for ^, ~ and control
+// characters. tspl (TSC TSPL2): text in the encoding's CODEPAGE, double quotes written as \["]. epl
+// (Zebra EPL2): text in the encoding's code page (I command); gbk, big5, shift_jis and euc-kr are the
+// double-byte sets of Asian EPL2 printers, printed with font 8. The printers' built-in fonts hold
+// Latin, Greek and Cyrillic letters; text with letters of other scripts (Han, Kana, Hangul, Arabic,
+// Hebrew, Thai and the rest) needs font, the name of a font the printer has (problem font_required
+// otherwise). Arabic and Hebrew are not written yet (problem script): printers draw characters in the
+// order they arrive, so right-to-left text has to be reordered and shaped first.
+//
+// POST /label/generate
+func (c *Client) GenerateLabel(ctx context.Context, request *LabelRequest) (*GenerateLabelOK, error) {
+	res, err := c.sendGenerateLabel(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendGenerateLabel(ctx context.Context, request *LabelRequest) (res *GenerateLabelOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("generateLabel"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/label/generate"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GenerateLabelOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/label/generate"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeGenerateLabelRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGenerateLabelResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GenerateReceipt invokes generateReceipt operation.
+//
+// Each receipt is a list of blocks printed top to bottom: text with alignment and emphasis, rows of
+// columns, feeds, bar codes and QR codes drawn by the printer, raster images, the paper cut and the
+// drawer pulse. The result starts with ESC @ (initialize). Text is written character by character in
+// the first of the printer's code tables (code_tables, selected with ESC t) that holds it, staying in
+// the current table while it can; characters no table holds are written in the multibyte encoding
+// (Kanji mode, FS &) when the printer has one. A character that has neither is the problem
+// unencodable, or a "?" with unencodable: replace. Arabic and Hebrew are not written yet (problem
+// script). Column widths count characters of font A at width scale 1; East Asian wide characters (UAX
+// #11 W and F) take two columns.
+//
+// POST /receipt/generate
+func (c *Client) GenerateReceipt(ctx context.Context, request *ReceiptRequest) (*GenerateReceiptOK, error) {
+	res, err := c.sendGenerateReceipt(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendGenerateReceipt(ctx context.Context, request *ReceiptRequest) (res *GenerateReceiptOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("generateReceipt"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/receipt/generate"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GenerateReceiptOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/receipt/generate"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeGenerateReceiptRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGenerateReceiptResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// Render invokes render operation.
+//
+// Each value is the command data of one print job in the request's language; escpos reads text through
+// code_tables and multibyte, as generateReceipt writes it. The result has one page per label (ZPL
+// ^XA...^XZ formats, TSPL and EPL print commands) or one page for an ESC/POS receipt, as 1-bit PNG
+// images at the printer's resolution: one pixel per dot, black where the printer would print. Copies
+// (^PQ) are one page; data of more than 100 labels is unreadable. Commands the renderer does not know
+// are skipped, as printers skip them. The printer's resident fonts are replaced by open fonts of
+// similar metrics, so text looks close to but not exactly like the printed label; bar codes are drawn
+// module for module.
+//
+// POST /render
+func (c *Client) Render(ctx context.Context, request *RenderRequest) (*RenderOK, error) {
+	res, err := c.sendRender(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendRender(ctx context.Context, request *RenderRequest) (res *RenderOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("render"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/render"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RenderOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/render"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeRenderRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRenderResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

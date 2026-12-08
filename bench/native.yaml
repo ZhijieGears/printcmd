@@ -1,0 +1,2 @@
+# Candidates in other languages, measured natively (devkit README, bench/native.yaml).
+- {part: render-zpl, candidate: labelize, dir: labelize-native, run: [cargo, run, --release, --locked, --quiet]}

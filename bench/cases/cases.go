@@ -14,7 +14,12 @@ type Source struct {
 	Generate func() []map[string]any
 }
 
-var Sources = map[string]Source{}
+var Sources = map[string]Source{
+	"render-zpl": {File: "render.json", Select: func(c map[string]any) bool {
+		p, _ := c["params"].(map[string]any)
+		return p["language"] == "zpl"
+	}},
+}
 
 func Of(part string) (Source, error) {
 	s, ok := Sources[part]

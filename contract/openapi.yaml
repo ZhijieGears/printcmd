@@ -2,9 +2,114 @@ openapi: 3.0.3
 info:
   title: printcmd
   version: 0.1.0
+  description: |
+    Printer command languages: writes labels in ZPL II, TSPL/TSPL2 and EPL2 and receipts in ESC/POS from one
+    description of what to print, and draws command data in those languages as images for a print preview.
+    Every operation takes a batch with one set of options and returns one result per item, in the same order. An
+    item that cannot be written or drawn is a normal result (valid: false with the problems found), not an error;
+    errors are only for requests that cannot be processed at all.
+    Lengths are printer dots at the request's dpi; command data is given and returned as bytes in base64, exactly
+    what is sent to or came from the printer.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /label/generate:
+    post:
+      operationId: generateLabel
+      summary: Label commands in ZPL II, TSPL/TSPL2 or EPL2
+      description: |
+        Each label is a list of elements placed at dot positions from the label's top left corner; the result is the
+        whole print job for that label: media size and tracking, the elements, the number of copies.
+        zpl (Zebra ZPL II): text is UTF-8 under ^CI28 with ^FH escapes for ^, ~ and control characters.
+        tspl (TSC TSPL2): text in the encoding's CODEPAGE, double quotes written as \["].
+        epl (Zebra EPL2): text in the encoding's code page (I command); gbk, big5, shift_jis and euc-kr are the
+        double-byte sets of Asian EPL2 printers, printed with font 8.
+        The printers' built-in fonts hold Latin, Greek and Cyrillic letters; text with letters of other scripts
+        (Han, Kana, Hangul, Arabic, Hebrew, Thai and the rest) needs font, the name of a font the printer has
+        (problem font_required otherwise). Arabic and Hebrew are not written yet (problem script): printers draw
+        characters in the order they arrive, so right-to-left text has to be reordered and shaped first.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LabelRequest'}
+      responses:
+        '200':
+          description: One result per label
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CommandResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /receipt/generate:
+    post:
+      operationId: generateReceipt
+      summary: Receipt commands in ESC/POS
+      description: |
+        Each receipt is a list of blocks printed top to bottom: text with alignment and emphasis, rows of
+        columns, feeds, bar codes and QR codes drawn by the printer, raster images, the paper cut and the drawer
+        pulse. The result starts with ESC @ (initialize).
+        Text is written character by character in the first of the printer's code tables (code_tables, selected
+        with ESC t) that holds it, staying in the current table while it can; characters no table holds are
+        written in the multibyte encoding (Kanji mode, FS &) when the printer has one. A character that has
+        neither is the problem unencodable, or a "?" with unencodable: replace. Arabic and Hebrew are not written
+        yet (problem script).
+        Column widths count characters of font A at width scale 1; East Asian wide characters (UAX #11 W and F)
+        take two columns.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReceiptRequest'}
+      responses:
+        '200':
+          description: One result per receipt
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CommandResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /render:
+    post:
+      operationId: render
+      summary: Draw printer command data as images, for a print preview
+      description: |
+        Each value is the command data of one print job in the request's language; escpos reads text through
+        code_tables and multibyte, as generateReceipt writes it. The result has one page per
+        label (ZPL ^XA...^XZ formats, TSPL and EPL print commands) or one page for an ESC/POS receipt, as 1-bit
+        PNG images at the printer's resolution: one pixel per dot, black where the printer would print. Copies
+        (^PQ) are one page; data of more than 100 labels is unreadable. Commands the renderer does not know are
+        skipped, as printers skip them.
+        The printer's resident fonts are replaced by open fonts of similar metrics, so text looks close to but not
+        exactly like the printed label; bar codes are drawn module for module.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RenderRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RenderResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +131,327 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    Dpi:
+      type: integer
+      enum: [203, 300, 600]
+      default: 203
+      description: Printer resolution; 203, 300 and 600 dpi printers have 8, 12 and 24 dots per millimetre
+    LabelRequest:
+      type: object
+      required: [language, labels]
+      properties:
+        language:
+          type: string
+          enum: [zpl, tspl, epl]
+        dpi: {$ref: '#/components/schemas/Dpi'}
+        encoding:
+          $ref: '#/components/schemas/Encoding'
+        media:
+          type: string
+          enum: [gap, mark, continuous]
+          default: gap
+          description: |
+            How the printer finds the start of a label: the gap between labels, a black mark on the back, or none
+            (continuous media, cut or torn by length)
+        gap:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          description: Gap or black mark length in dots; default 3 mm (24 dots at 203 dpi)
+        unencodable:
+          $ref: '#/components/schemas/Unencodable'
+        labels:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Label'}
+    Encoding:
+      type: string
+      description: |
+        Character encoding of the text. zpl takes utf-8 only (^CI28). tspl takes utf-8 (the default), cp437, cp737,
+        cp850, cp852, cp855, cp857, cp860, cp861, cp862, cp863, cp864, cp865, cp866, cp869, windows-1250 to
+        windows-1258, iso-8859-1 to iso-8859-10, iso-8859-15, shift_jis, gbk, euc-kr and big5 (TSPL CODEPAGE).
+        epl takes cp437 (the default), cp737, cp850, cp852, cp855, cp857, cp860, cp861, cp862, cp863, cp865,
+        cp866, cp869, windows-1250 to windows-1255, and on Asian printers gbk, big5, shift_jis and euc-kr (EPL2 I
+        command and fonts 8 and 9).
+      enum: [utf-8, cp437, cp737, cp775, cp850, cp852, cp855, cp857, cp858, cp860, cp861, cp862, cp863, cp864, cp865,
+        cp866, cp869, windows-874, windows-1250, windows-1251, windows-1252, windows-1253, windows-1254, windows-1255,
+        windows-1256, windows-1257, windows-1258, iso-8859-1, iso-8859-2, iso-8859-3, iso-8859-4, iso-8859-5,
+        iso-8859-6, iso-8859-7, iso-8859-8, iso-8859-9, iso-8859-10, iso-8859-15, shift_jis, gbk, gb18030, euc-kr,
+        big5]
+    Unencodable:
+      type: string
+      enum: [reject, replace]
+      default: reject
+      description: |
+        A character the encoding cannot hold: reject makes the item invalid with the problem unencodable; replace
+        writes "?" for it and reports nothing
+    Label:
+      type: object
+      required: [width, height, elements]
+      properties:
+        width: {type: integer, minimum: 8, maximum: 32000, description: Label width in dots}
+        height: {type: integer, minimum: 8, maximum: 32000, description: Label length in dots}
+        copies: {type: integer, minimum: 1, maximum: 9999, default: 1}
+        elements:
+          type: array
+          maxItems: 500
+          items: {$ref: '#/components/schemas/LabelElement'}
+    Rotation:
+      type: integer
+      enum: [0, 90, 180, 270]
+      default: 0
+      description: |
+        Clockwise rotation, as the language's own orientation parameter: in zpl x and y are the top left corner of
+        the rotated element (^FO), in tspl and epl the element turns about x and y
+    Align:
+      type: string
+      enum: [left, center, right]
+      default: left
+    LabelElement:
+      type: object
+      required: [type, x, y]
+      description: |
+        One thing on a label; x and y are its top left corner in dots. Which fields each type reads (text and height
+        are required for text; symbology, data and height for barcode; data for the 2D codes):
+        text: text, font, height (cell height in dots), width (cell width, default height), rotation, block_width,
+        max_lines, line_spacing, align.
+        barcode: symbology, data, height (bar height), module (narrow bar), ratio, human_readable, rotation.
+        qr: data, module, ecc, rotation (zpl, epl and tspl draw it unrotated when the language has no rotation).
+        datamatrix: data, module, rotation. pdf417: data, module, height (row height), columns, security, rotation.
+        box: width, height, thickness (a box whose thickness reaches half its smaller side is filled).
+        line: x2, y2, thickness. ellipse: width, height, thickness. image: image, threshold.
+        The data of the 2D codes is written as UTF-8. A type or option the language cannot print is the problem
+        unsupported: epl has no ellipse and writes no gs1-128, a zpl QR Code is not rotated, tspl and epl take PDF417
+        modules of 2 to 9 dots and row heights of 4 to 99.
+      properties:
+        type:
+          type: string
+          enum: [text, barcode, qr, datamatrix, pdf417, box, line, ellipse, image]
+        x: {type: integer, minimum: 0, maximum: 32000}
+        y: {type: integer, minimum: 0, maximum: 32000}
+        rotation: {$ref: '#/components/schemas/Rotation'}
+        text: {type: string, maxLength: 4000}
+        font:
+          type: string
+          maxLength: 64
+          description: |
+            The printer's font: zpl a font letter (A to Z, 0 to 9) or a stored font name ("E:SIMSUN.TTF"); tspl a font
+            name ("0" to "8", "ROMAN.TTF", "TSS24.BF2"); epl "1" to "5", a soft font letter, or "8" and "9" for the
+            Asian fonts. Default: zpl "0", tspl "0", epl the font whose cell is closest to height ("8" for the Asian
+            encodings).
+        height: {type: integer, minimum: 1, maximum: 32000}
+        width: {type: integer, minimum: 1, maximum: 32000}
+        block_width:
+          type: integer
+          minimum: 1
+          maximum: 32000
+          description: Text wraps at word boundaries within this width (zpl ^FB, tspl BLOCK, epl one A command a line)
+        max_lines: {type: integer, minimum: 1, maximum: 999, default: 1}
+        line_spacing: {type: integer, minimum: 0, maximum: 9999, default: 0, description: Extra dots between lines}
+        align: {$ref: '#/components/schemas/Align'}
+        symbology:
+          type: string
+          enum: [code128, gs1-128, ean-13, ean-8, upc-a, code39, itf, code93, codabar]
+        data: {type: string, maxLength: 3000}
+        module: {type: integer, minimum: 1, maximum: 40, description: 'Narrow bar or module size in dots; default 2 for bar codes, 4 for 2D codes'}
+        ratio:
+          type: number
+          minimum: 2
+          maximum: 3
+          default: 3
+          description: Wide to narrow bar ratio of code39, itf and codabar
+        human_readable: {type: boolean, default: true}
+        ecc:
+          type: string
+          enum: [L, M, Q, H]
+          default: M
+        columns: {type: integer, minimum: 1, maximum: 30, description: PDF417 data columns; default chosen by the printer}
+        security: {type: integer, minimum: 0, maximum: 8, description: PDF417 error correction level; default chosen by the printer}
+        x2: {type: integer, minimum: 0, maximum: 32000}
+        y2: {type: integer, minimum: 0, maximum: 32000}
+        thickness: {type: integer, minimum: 1, maximum: 32000, default: 1}
+        image: {type: string, maxLength: 14000000, description: A PNG or JPEG image in base64, one pixel per dot}
+        threshold:
+          type: integer
+          minimum: 1
+          maximum: 255
+          default: 128
+          description: Pixels darker than this luminance (0 to 255, transparent pixels count as white) print
+    ReceiptRequest:
+      type: object
+      required: [receipts]
+      properties:
+        columns:
+          type: integer
+          minimum: 16
+          maximum: 128
+          default: 48
+          description: Characters of font A in a line (48 on 80 mm paper, 32 on 58 mm)
+        code_tables: {$ref: '#/components/schemas/CodeTables'}
+        multibyte: {$ref: '#/components/schemas/Multibyte'}
+        unencodable: {$ref: '#/components/schemas/Unencodable'}
+        receipts:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items: {$ref: '#/components/schemas/Receipt'}
+    CodeTables:
+      type: array
+      minItems: 1
+      maxItems: 64
+      description: |
+        The printer's character code tables, in the order they are tried; the encodings are single-byte ones.
+        Default: Epson's table numbers, Western European first: cp437 (0), windows-1252 (16), cp858 (19), cp850
+        (2), cp860 (3), cp863 (4), cp865 (5), cp852 (18), iso-8859-2 (39), iso-8859-15 (40), windows-1250 (45),
+        cp857 (13), windows-1254 (48), cp737 (14), cp869 (38), iso-8859-7 (15), windows-1253 (47), cp866 (17), cp855
+        (34), windows-1251 (46), cp775 (33), windows-1257 (51), cp861 (35), cp862 (36), windows-1255 (49), cp864
+        (37), windows-1256 (50), windows-1258 (52).
+      items:
+        type: object
+        required: [table, encoding]
+        properties:
+          table: {type: integer, minimum: 0, maximum: 255, description: The n of ESC t n}
+          encoding: {$ref: '#/components/schemas/Encoding'}
+    Multibyte:
+      type: string
+      enum: [none, gb18030, big5, shift_jis, euc-kr, utf-8]
+      default: none
+      description: |
+        The printer's multibyte encoding: gb18030, big5, shift_jis and euc-kr are written in Kanji mode (FS & ...
+        FS .; shift_jis also selects Shift JIS with FS C 1), utf-8 by FS ( C (character encoding UTF-8) for the
+        whole receipt
+    Receipt:
+      type: object
+      required: [blocks]
+      properties:
+        blocks:
+          type: array
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/ReceiptBlock'}
+    ReceiptBlock:
+      type: object
+      required: [type]
+      description: |
+        One thing on a receipt. Which fields each type reads:
+        text: text (lines split at "\n" and wrapped at the line width), align, bold, underline, font, width_scale,
+        height_scale, reverse. row: cells, bold, underline, font, width_scale, height_scale. feed: lines.
+        barcode: symbology, data, height, module, human_readable. qr: data, module, ecc, align.
+        image: image, threshold, align. cut: partial (feeds the paper to the cutter first). drawer: pin.
+      properties:
+        type:
+          type: string
+          enum: [text, row, feed, barcode, qr, image, cut, drawer]
+        text: {type: string, maxLength: 4000}
+        align: {$ref: '#/components/schemas/Align'}
+        bold: {type: boolean, default: false}
+        underline: {type: integer, enum: [0, 1, 2], default: 0, description: Underline thickness in dots}
+        font: {type: string, enum: [a, b], default: a}
+        width_scale: {type: integer, minimum: 1, maximum: 8, default: 1}
+        height_scale: {type: integer, minimum: 1, maximum: 8, default: 1}
+        reverse: {type: boolean, default: false, description: White text on black}
+        cells:
+          type: array
+          minItems: 1
+          maxItems: 16
+          items:
+            type: object
+            required: [text, width]
+            properties:
+              text: {type: string, maxLength: 1000}
+              width: {type: integer, minimum: 1, maximum: 128, description: Columns the cell takes}
+              align: {$ref: '#/components/schemas/Align'}
+          description: |
+            One line of cells side by side, each cut to its width; a cell longer than its width continues on more
+            lines
+        lines: {type: integer, minimum: 1, maximum: 255, default: 1}
+        symbology:
+          type: string
+          enum: [code128, ean-13, ean-8, upc-a, code39, itf, code93, codabar]
+        data: {type: string, maxLength: 7089}
+        height: {type: integer, minimum: 1, maximum: 255, default: 80, description: Bar height in dots}
+        module: {type: integer, minimum: 1, maximum: 16, description: 'Module width in dots: bar codes 2 to 6 (default 3), QR 1 to 16 (default 6)'}
+        human_readable: {type: boolean, default: true}
+        ecc:
+          type: string
+          enum: [L, M, Q, H]
+          default: M
+        image: {type: string, maxLength: 14000000, description: A PNG or JPEG image in base64, one pixel per dot}
+        threshold: {type: integer, minimum: 1, maximum: 255, default: 128}
+        partial: {type: boolean, default: false}
+        pin: {type: integer, enum: [2, 5], default: 2, description: Drawer kick-out connector pin}
+    CommandResult:
+      type: object
+      required: [valid, problems]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        data: {type: string, description: The command bytes in base64, when valid}
+    ItemProblem:
+      type: object
+      required: [problem]
+      properties:
+        problem: {$ref: '#/components/schemas/ProblemKind'}
+        element: {type: integer, description: Index of the element or block, from 0}
+        detail: {type: string, description: The character, command or option concerned}
+    ProblemKind:
+      type: string
+      description: |
+        A problem found in an item. The set grows as languages and features are added: clients treat a value they
+        do not know as "the item cannot be written or drawn for another reason".
+        missing: a field the element needs is not given. unsupported: the language has no command for the element
+        type or option. font_required: text with letters the built-in fonts do not hold and no font. unencodable: a
+        character the encoding or the printer's code tables cannot hold. script: right-to-left text, not written
+        yet. data: data the symbology cannot encode (a character outside its set, a wrong length or check digit).
+        image: not a PNG or JPEG image in base64, or one without pixels. pixels: an image wider or longer than the
+        label or the paper, or larger than 33,554,432 pixels. unreadable: render data in which no label or receipt
+        could be found.
+      x-extensible-enum: [missing, unsupported, font_required, unencodable, script, data, image, pixels, unreadable]
+    RenderRequest:
+      type: object
+      required: [language, values]
+      properties:
+        language:
+          type: string
+          enum: [zpl, tspl, epl, escpos]
+        dpi: {$ref: '#/components/schemas/Dpi'}
+        width:
+          type: integer
+          minimum: 8
+          maximum: 8000
+          description: |
+            Label or paper width in dots when the data does not set it (zpl ^PW, tspl SIZE, epl q); default 4 inches
+            (812 dots at 203 dpi), escpos 576 dots (80 mm paper at 203 dpi)
+        height:
+          type: integer
+          minimum: 8
+          maximum: 16000
+          description: Label length in dots when the data does not set it; default 6 inches (1218 dots at 203 dpi)
+        code_tables:
+          $ref: '#/components/schemas/CodeTables'
+        multibyte:
+          $ref: '#/components/schemas/Multibyte'
+        values:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items: {type: string, maxLength: 4000000, description: Command data in base64}
+    RenderResult:
+      type: object
+      required: [valid, problems, pages]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ItemProblem'}
+        pages:
+          type: array
+          items:
+            type: object
+            required: [width, height, png]
+            properties:
+              width: {type: integer, description: Pixels, one per dot}
+              height: {type: integer}
+              png: {type: string, description: A 1-bit PNG image in base64}

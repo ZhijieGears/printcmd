@@ -2,5 +2,72 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// GenerateLabel implements generateLabel operation.
+//
+// Each label is a list of elements placed at dot positions from the label's top left corner; the
+// result is the whole print job for that label: media size and tracking, the elements, the number of
+// copies. zpl (Zebra ZPL II): text is UTF-8 under ^CI28 with ^FH escapes for ^, ~ and control
+// characters. tspl (TSC TSPL2): text in the encoding's CODEPAGE, double quotes written as \["]. epl
+// (Zebra EPL2): text in the encoding's code page (I command); gbk, big5, shift_jis and euc-kr are the
+// double-byte sets of Asian EPL2 printers, printed with font 8. The printers' built-in fonts hold
+// Latin, Greek and Cyrillic letters; text with letters of other scripts (Han, Kana, Hangul, Arabic,
+// Hebrew, Thai and the rest) needs font, the name of a font the printer has (problem font_required
+// otherwise). Arabic and Hebrew are not written yet (problem script): printers draw characters in the
+// order they arrive, so right-to-left text has to be reordered and shaped first.
+//
+// POST /label/generate
+func (UnimplementedHandler) GenerateLabel(ctx context.Context, req *LabelRequest) (r *GenerateLabelOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GenerateReceipt implements generateReceipt operation.
+//
+// Each receipt is a list of blocks printed top to bottom: text with alignment and emphasis, rows of
+// columns, feeds, bar codes and QR codes drawn by the printer, raster images, the paper cut and the
+// drawer pulse. The result starts with ESC @ (initialize). Text is written character by character in
+// the first of the printer's code tables (code_tables, selected with ESC t) that holds it, staying in
+// the current table while it can; characters no table holds are written in the multibyte encoding
+// (Kanji mode, FS &) when the printer has one. A character that has neither is the problem
+// unencodable, or a "?" with unencodable: replace. Arabic and Hebrew are not written yet (problem
+// script). Column widths count characters of font A at width scale 1; East Asian wide characters (UAX
+// #11 W and F) take two columns.
+//
+// POST /receipt/generate
+func (UnimplementedHandler) GenerateReceipt(ctx context.Context, req *ReceiptRequest) (r *GenerateReceiptOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// Render implements render operation.
+//
+// Each value is the command data of one print job in the request's language; escpos reads text through
+// code_tables and multibyte, as generateReceipt writes it. The result has one page per label (ZPL
+// ^XA...^XZ formats, TSPL and EPL print commands) or one page for an ESC/POS receipt, as 1-bit PNG
+// images at the printer's resolution: one pixel per dot, black where the printer would print. Copies
+// (^PQ) are one page; data of more than 100 labels is unreadable. Commands the renderer does not know
+// are skipped, as printers skip them. The printer's resident fonts are replaced by open fonts of
+// similar metrics, so text looks close to but not exactly like the printed label; bar codes are drawn
+// module for module.
+//
+// POST /render
+func (UnimplementedHandler) Render(ctx context.Context, req *RenderRequest) (r *RenderOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

@@ -69,7 +69,11 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"generateLabel":   {"labels", []string{"label"}},
+	"generateReceipt": {"receipts", []string{"receipt"}},
+	"render":          {"values", []string{"value"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 && !strings.Contains(keys[0], ":") {
@@ -206,7 +210,9 @@ func TestCasesOverHTTP(t *testing.T) {
 
 // unitCase names, for every load unit New registers, one case that uses it: the file in tests/cases and the case's
 // note (launchpad docs/platform/performance.md section 2: one case per unit).
-var unitCase = map[string]struct{ file, note string }{}
+var unitCase = map[string]struct{ file, note string }{
+	"labelize": {"render.json", "zpl: ^PW and ^LL give the page"},
+}
 
 // In the lazy mode each unit loads on its first use, and several requests using it first at once are safe
 // (launchpad docs/platform/performance.md section 2); gearcheck -race runs this under the race detector in CI.
@@ -443,6 +449,25 @@ func TestRejectedRequests(t *testing.T) {
 		_ = json.Unmarshal(body, &p)
 		if err != nil || code != http.StatusBadRequest || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
 			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
+		}
+	}
+}
+
+func TestRequestErrors(t *testing.T) {
+	s := serverWith(t, dataDir(t), gearkit.Config{})
+	for _, c := range []struct {
+		path string
+		body map[string]any
+	}{
+		{"/label/generate", map[string]any{"language": "zpl", "encoding": "cp437", "labels": []any{map[string]any{"width": 100, "height": 100, "elements": []any{}}}}},
+		{"/label/generate", map[string]any{"language": "epl", "encoding": "utf-8", "labels": []any{map[string]any{"width": 100, "height": 100, "elements": []any{}}}}},
+		{"/receipt/generate", map[string]any{"code_tables": []any{map[string]any{"table": 0, "encoding": "gbk"}}, "receipts": []any{map[string]any{"blocks": []any{}}}}},
+		{"/render", map[string]any{"language": "escpos", "code_tables": []any{map[string]any{"table": 0, "encoding": "utf-8"}}, "values": []any{"Gw=="}}},
+		{"/label/generate", map[string]any{"language": "zpl", "labels": []any{}}},
+	} {
+		code, _, body, err := post(s.URL+c.path, c.body)
+		if err != nil || code != http.StatusBadRequest || !strings.Contains(string(body), gearkit.CodeInvalidRequest) {
+			t.Errorf("%s %v: %d %s %v", c.path, c.body, code, body, err)
 		}
 	}
 }

@@ -5,4 +5,8 @@ package gen
 // OperationName is the ogen operation name
 type OperationName = string
 
-const ()
+const (
+	GenerateLabelOperation   OperationName = "GenerateLabel"
+	GenerateReceiptOperation OperationName = "GenerateReceipt"
+	RenderOperation          OperationName = "Render"
+)
