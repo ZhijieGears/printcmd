@@ -1,0 +1,41 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 8af8fb1; 2026-12-08T17:28:51Z
+# parts: render-zpl; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/printcmd/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/render-zpl/c0-12      	      90	     13971 B/value	        16.50 allocs/value	   2135224 cpu-ns/value	   2124722 ns/value
+BenchmarkParts/render-zpl/c0-12      	      88	     13971 B/value	        16.50 allocs/value	   2176078 cpu-ns/value	   2167473 ns/value
+BenchmarkParts/render-zpl/c0-12      	      90	     13971 B/value	        16.50 allocs/value	   2197698 cpu-ns/value	   2188194 ns/value
+BenchmarkParts/render-zpl/c0-12      	      90	     13971 B/value	        16.50 allocs/value	   2207446 cpu-ns/value	   2197095 ns/value
+BenchmarkParts/render-zpl/c0-12      	      93	     13971 B/value	        16.50 allocs/value	   2107780 cpu-ns/value	   2096770 ns/value
+BenchmarkParts/render-zpl/c1-12      	      84	   3822393 B/value	     17258 allocs/value	   2366129 cpu-ns/value	   2138159 ns/value
+BenchmarkParts/render-zpl/c1-12      	      91	   3823703 B/value	     17258 allocs/value	   2406467 cpu-ns/value	   2166338 ns/value
+BenchmarkParts/render-zpl/c1-12      	      91	   3823840 B/value	     17258 allocs/value	   2344901 cpu-ns/value	   2113819 ns/value
+BenchmarkParts/render-zpl/c1-12      	      88	   3822956 B/value	     17258 allocs/value	   2414705 cpu-ns/value	   2181068 ns/value
+BenchmarkParts/render-zpl/c1-12      	      80	   3822011 B/value	     17257 allocs/value	   2327462 cpu-ns/value	   2098013 ns/value
+PASS
+ok  	github.com/ZhijieGears/printcmd/bench/compare	12.784s
+native	render-zpl	labelize	mem 0
+native	render-zpl	labelize	value 460775 460808 1661266
+native	render-zpl	labelize	value 453175 453183 1661266
+native	render-zpl	labelize	value 446173 446175 1661266
+native	render-zpl	labelize	value 454071 454000 1661266
+native	render-zpl	labelize	value 429074 428816 1661266
+native	render-zpl	labelize	cases 6/6
+footprint baseline heap_bytes 483640
+footprint labelizewasm-render-zpl heap_bytes 16868040
+footprint zebrash-render-zpl heap_bytes 683344
+load-all ns 1196175926 cpu 1228110000 heap_bytes 6503504
+load-all ns 1196587682 cpu 1248892000 heap_bytes 6497832
+load-all ns 1195592796 cpu 1229457000 heap_bytes 6503328
+load-all ns 1237413137 cpu 1271883000 heap_bytes 6503680
+load-all ns 1202420038 cpu 1249481000 heap_bytes 6503456
+load-unit labelize ns 1197092448 cpu 1230924000 heap_bytes 6502448
+load-unit labelize ns 1212339747 cpu 1267685000 heap_bytes 6502512
+load-unit labelize ns 1204808305 cpu 1239709000 heap_bytes 6502432
+load-unit labelize ns 1238555758 cpu 1272886000 heap_bytes 6502560
+load-unit labelize ns 1211420069 cpu 1243932000 heap_bytes 6502448
+# other programs used 1.36 cores during the round

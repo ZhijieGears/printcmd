@@ -1,0 +1,27 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 8af8fb1; 2026-12-08T17:31:15Z
+# parts: render-zpl; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/printcmd/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/render-zpl/c0-12      	      86	     13971 B/value	        16.50 allocs/value	   2196700 cpu-ns/value	   2186545 ns/value
+BenchmarkParts/render-zpl/c0-12      	      87	     13971 B/value	        16.50 allocs/value	   2265659 cpu-ns/value	   2257941 ns/value
+BenchmarkParts/render-zpl/c0-12      	      91	     13971 B/value	        16.50 allocs/value	   2179452 cpu-ns/value	   2171183 ns/value
+BenchmarkParts/render-zpl/c0-12      	      91	     13971 B/value	        16.50 allocs/value	   2184855 cpu-ns/value	   2175735 ns/value
+BenchmarkParts/render-zpl/c0-12      	      87	     13971 B/value	        16.50 allocs/value	   2290479 cpu-ns/value	   2281110 ns/value
+BenchmarkParts/render-zpl/c1-12      	      85	   3823545 B/value	     17258 allocs/value	   2526449 cpu-ns/value	   2291077 ns/value
+BenchmarkParts/render-zpl/c1-12      	      87	   3824483 B/value	     17258 allocs/value	   2519716 cpu-ns/value	   2274710 ns/value
+BenchmarkParts/render-zpl/c1-12      	      86	   3824527 B/value	     17258 allocs/value	   2560816 cpu-ns/value	   2322631 ns/value
+BenchmarkParts/render-zpl/c1-12      	      82	   3823282 B/value	     17258 allocs/value	   2501429 cpu-ns/value	   2255100 ns/value
+BenchmarkParts/render-zpl/c1-12      	      86	   3823657 B/value	     17258 allocs/value	   2454227 cpu-ns/value	   2216550 ns/value
+PASS
+ok  	github.com/ZhijieGears/printcmd/bench/compare	13.094s
+native	render-zpl	labelize	value 483394 483308 1661266
+native	render-zpl	labelize	value 485025 485041 1661266
+native	render-zpl	labelize	value 457536 457475 1661266
+native	render-zpl	labelize	value 473679 473683 1661266
+native	render-zpl	labelize	value 425977 425991 1661266
+native	render-zpl	labelize	cases 6/6
+# other programs used 1.83 cores during the round

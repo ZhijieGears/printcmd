@@ -1,5 +1,9 @@
 # The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
 lang: go
+load:
+  all: {ns: [1196587682], mem: [6503456]}
+  units:
+    - {unit: labelize, ns: [1211420069], cpu: [1243932000], mem: [6502448]}
 functions:
   "标签指令生成：ZPL、TSPL、EPL":
     - part: zpl
@@ -131,9 +135,9 @@ functions:
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, kb知识库]
       data: [labelize]
       candidates:
-        - {name: labelize, project: https://github.com/GOODBOY008/labelize, version: 1.13.0, lang: rust, license: MIT AND BSD-3-Clause, roles: [measured], fit: {extras: EPL、TSPL、CPCL、DPL 的渲染，PDF 输出，模板填充，图片转 ZPL/TSPL, released: "2026-11-26", commits: 100, license_use: project, deploy: Rust 库；进 Go 的 Gear 编成 WASM（labelize.wasm 约 5.8 MB，照数据包发布），字体嵌在里面：Roboto Condensed（Apache-2.0）、DejaVu Sans Mono（Bitstream Vera）、取自 GNU Unifont 的东亚点阵字（OFL-1.1）；它的 ZPL GS 字体来历不明，编时去掉（data/labelize/no-gs-font.patch）, vulns: none}, cases: 6/6, note: 原生形态由 bench/labelize-native 量；与 Labelary 差 0.03%–1.07% 的像素}
-        - {name: labelize, form: wasm, cases: 6/6, note: 由 wazero 在进程内跑 labelize.wasm（data/labelize），即 Gear 的实现}
-        - {name: zebrash, project: https://github.com/ingridhq/zebrash, version: v1.38.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-03-24", commits: 52, license_use: project, deploy: Go 库，进程内，纯 Go；带进 freetype、gg 与 maxicode, vulns: none}, cases: 6/6, note: 页面大小只从调用方来，适配层读 ^PW 与 ^LL 传给它；与 Labelary 差 0.04%–2.46% 的像素；原作者已不再维护}
+        - {name: labelize, project: https://github.com/GOODBOY008/labelize, version: 1.13.0, lang: rust, license: MIT AND BSD-3-Clause, roles: [measured], fit: {extras: EPL、TSPL、CPCL、DPL 的渲染，PDF 输出，模板填充，图片转 ZPL/TSPL, released: "2026-11-26", commits: 100, license_use: project, deploy: Rust 库；进 Go 的 Gear 编成 WASM（labelize.wasm 约 5.8 MB，照数据包发布），字体嵌在里面：Roboto Condensed（Apache-2.0）、DejaVu Sans Mono（Bitstream Vera）、取自 GNU Unifont 的东亚点阵字（OFL-1.1）；它的 ZPL GS 字体来历不明，编时去掉（data/labelize/no-gs-font.patch）, vulns: none}, cases: 6/6, ns: [453175, 473679], cpu: [453183, 473683], alloc: [1661266, 1661266], mem: [0], note: 原生形态由 bench/labelize-native 量；与 Labelary 差 0.03%–1.07% 的像素}
+        - {name: labelize, form: wasm, cases: 6/6, ns: [2167473, 2186545], cpu: [2176078, 2196700], alloc: [13971, 13971], mem: [16384400], note: 由 wazero 在进程内跑 labelize.wasm（data/labelize），即 Gear 的实现}
+        - {name: zebrash, project: https://github.com/ingridhq/zebrash, version: v1.38.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-03-24", commits: 52, license_use: project, deploy: Go 库，进程内，纯 Go；带进 freetype、gg 与 maxicode, vulns: none}, cases: 6/6, ns: [2138159, 2274710], cpu: [2366129, 2519716], alloc: [3822956, 3823657], mem: [199704], note: 页面大小只从调用方来，适配层读 ^PW 与 ^LL 传给它；与 Labelary 差 0.04%–2.46% 的像素；原作者已不再维护}
         - {name: go-zpl, project: https://github.com/StirlingMarketingGroup/go-zpl, version: v0.2.0, lang: go, license: MIT, roles: [measured], fit: {extras: ZPL 的构建与解析，嵌着 Noto Sans CJK 能画中文, released: "2026-12-08", commits: 100, license_use: project, deploy: Go 库，进程内；嵌着约 16 MB 的字体（含来历不明的 Letter Gothic 与从扫描描出的字体 0）, vulns: none}, cases: 5/6, why: generateLabel 写的标签与 Labelary 差 11.61% 的像素（QR 与文字的位置偏）}
         - {name: BinaryKits.Zpl, project: https://github.com/BinaryKits/BinaryKits.Zpl, version: 1.3.1, lang: csharp, license: MIT, fit: {extras: ZPL 构建器, released: "2026-08-21", commits: 6, license_use: project, deploy: .NET 运行时，单独的服务, vulns: none}, why: 同源的实现已经测过并落后：zebrash 部分移植自它（zebrash 的 README），而 zebrash 不如 labelize；另要单独起 .NET 服务}
         - {name: zplr, project: https://github.com/le2ni/zplr, version: 0.3.0, lang: typescript, license: MIT, fit: {extras: 浏览器里渲染, released: "2026-07-27", commits: 49, license_use: project, deploy: Node.js 运行时，单独的服务, vulns: none}, why: 部署成本明显不相称：每张标签毫秒级，同样的事 labelize 在进程内做，再起一个 Node.js 服务只多一跳}
