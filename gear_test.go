@@ -2,8 +2,11 @@ package printcmd
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"go/parser"
+	"go/token"
 	"io"
 	"io/fs"
 	"log/slog"
@@ -16,9 +19,11 @@ import (
 	"path/filepath"
 	"reflect"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -469,5 +474,96 @@ func TestRequestErrors(t *testing.T) {
 		if err != nil || code != http.StatusBadRequest || !strings.Contains(string(body), gearkit.CodeInvalidRequest) {
 			t.Errorf("%s %v: %d %s %v", c.path, c.body, code, body, err)
 		}
+	}
+}
+
+// timeoutZPL is 40 labels of 4 by 6 inches, each with twenty lines of scalable text over a thick box; labelize.wasm
+// draws them in about 0.7 s (measured on the development machine, wazero v1.12.0).
+func timeoutZPL() string {
+	var b strings.Builder
+	for range 40 {
+		b.WriteString("^XA^PW812^LL1218")
+		for y := 0; y < 1200; y += 60 {
+			b.WriteString("^FO10," + strconv.Itoa(y) + "^A0N,50,50^FDThe quick brown fox jumps over^FS")
+		}
+		b.WriteString("^FO0,0^GB812,1218,400^FS^XZ")
+	}
+	return base64.StdEncoding.EncodeToString([]byte(b.String()))
+}
+
+// A render past the request's Gear-Timeout answers gear.timeout at once, not an unreadable value after the render
+// ends, and the next render works (README of gearkit/go v0.9.0, section WebAssembly).
+func TestGearTimeoutAnswersBeforeWebAssemblyEnds(t *testing.T) {
+	s := serverWith(t, dataDir(t), gearkit.Config{})
+	send := func(body any, timeout string) (int, []byte) {
+		t.Helper()
+		b, _ := json.Marshal(body)
+		req, err := http.NewRequest(http.MethodPost, s.URL+paths(t)["render"], bytes.NewReader(b))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		if timeout != "" {
+			req.Header.Set(gearkit.TimeoutHeader, timeout)
+		}
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() { _ = resp.Body.Close() }()
+		out, err := io.ReadAll(resp.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return resp.StatusCode, out
+	}
+	long := map[string]any{"language": "zpl", "values": []any{timeoutZPL()}}
+	start := time.Now()
+	if code, body := send(long, ""); code != http.StatusOK || !strings.Contains(string(body), `"valid":true`) {
+		t.Fatalf("40 labels: %d %.200s", code, body)
+	}
+	whole := time.Since(start)
+	start = time.Now()
+	if code, body := send(long, "1"); code != http.StatusGatewayTimeout || !strings.Contains(string(body), gearkit.CodeTimeout) {
+		t.Errorf("40 labels under a Gear-Timeout of 1 ms: %d %.200s", code, body)
+	}
+	if took := time.Since(start); took > whole/2 {
+		t.Errorf("a Gear-Timeout of 1 ms answered after %v; a whole render takes %v", took, whole)
+	}
+	small := map[string]any{"language": "zpl", "values": []any{base64.StdEncoding.EncodeToString([]byte("^XA^FO50,50^A0N,30,30^FDnext^FS^XZ"))}}
+	if code, body := send(small, ""); code != http.StatusOK || !strings.Contains(string(body), `"valid":true`) {
+		t.Errorf("render after one past its deadline: %d %.200s", code, body)
+	}
+}
+
+// TestRuntimeComesFromGearkit keeps the Gear's WebAssembly on gearkit's pool, which holds the process's compilation
+// cache and returns calls at their deadline (README of gearkit/go v0.9.0, section WebAssembly).
+func TestRuntimeComesFromGearkit(t *testing.T) {
+	err := filepath.WalkDir(".", func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() && path != "." {
+			if _, err := os.Stat(filepath.Join(path, "go.mod")); err == nil {
+				return filepath.SkipDir
+			}
+		}
+		if d.IsDir() || !strings.HasSuffix(path, ".go") {
+			return nil
+		}
+		f, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.ImportsOnly)
+		if err != nil {
+			return err
+		}
+		for _, imp := range f.Imports {
+			p, _ := strconv.Unquote(imp.Path.Value)
+			if p == "github.com/tetratelabs/wazero" || strings.HasPrefix(p, "github.com/tetratelabs/wazero/imports") {
+				t.Errorf("%s imports %s: run WebAssembly through github.com/ZhijieGears/gearkit/go/wasmpool", path, p)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
 	}
 }

@@ -33,8 +33,8 @@
 ## 预览（render）
 
 - 每个值是一份指令数据，每张标签（ZPL 的一个格式、TSPL 的一个 `PRINT`、EPL 的一个 `P`）或一张小票画成一张 1 位 PNG，一个点一个像素。页面大小取数据里写的（ZPL `^PW` `^LL`、TSPL `SIZE`、EPL `q` `Q`），没有时取请求的（默认 4×6 英寸；小票 72 mm 的打印宽度）；`^PQ` 的份数只画一张；一份数据最多 100 张。
-- 渲染器是 labelize 1.13.0（Rust，MIT），编成 WebAssembly 的数据文件 `labelize.wasm`，由 wazero 在进程内运行（`labelize/`、`wasmpool/`；wasmpool 照抄 image 这个 Gear 的）。它不进 Git，照数据包发布：配方在 `data/recipes.go`，钉住 Rust 1.99.1 的工具链与 `data/labelize/Cargo.lock` 的每个 crate 的 sha256，`data/labelize/build.sh` 离线编 `data/labelize/src/lib.rs`（C ABI：`lz_render` 解析一种语言、画出全部标签），结果要等于配方钉住的 sha256（两次构建相同）。编时去掉 labelize 自带的 ZPL GS 字体（来历不明）：`data/labelize/no-gs-font.patch` 让 `^GS` 的 A、B、C 用 DejaVu Sans Mono 画成 ®、©、™，D（UL 标志）与 E（CSA 标志）没有开放的字形、不画（`gs_test.go` 守着）；留下的字体是 Roboto Condensed（Apache-2.0）、DejaVu Sans Mono（Bitstream Vera）与取自 GNU Unifont 的东亚点阵字（OFL-1.1）。本地 `go run ./data/build build labelize <目录>` 编出并放进 gearkit 的缓存，测试从缓存取；发布打标签 `data/labelize/1.13.0`。没装时 render 返回 `gear.data_missing`，生成照常。
-- 加载单位只有 `labelize`（编译 `labelize.wasm`）；实例池最多 `GOMAXPROCS` 个实例，出错的实例丢弃。
+- 渲染器是 labelize 1.13.0（Rust，MIT），编成 WebAssembly 的数据文件 `labelize.wasm`，由 wazero 在进程内运行（`labelize/`）。它不进 Git，照数据包发布：配方在 `data/recipes.go`，钉住 Rust 1.99.1 的工具链与 `data/labelize/Cargo.lock` 的每个 crate 的 sha256，`data/labelize/build.sh` 离线编 `data/labelize/src/lib.rs`（C ABI：`lz_render` 解析一种语言、画出全部标签），结果要等于配方钉住的 sha256（两次构建相同）。编时去掉 labelize 自带的 ZPL GS 字体（来历不明）：`data/labelize/no-gs-font.patch` 让 `^GS` 的 A、B、C 用 DejaVu Sans Mono 画成 ®、©、™，D（UL 标志）与 E（CSA 标志）没有开放的字形、不画（`gs_test.go` 守着）；留下的字体是 Roboto Condensed（Apache-2.0）、DejaVu Sans Mono（Bitstream Vera）与取自 GNU Unifont 的东亚点阵字（OFL-1.1）。本地 `go run ./data/build build labelize <目录>` 编出并放进 gearkit 的缓存，测试从缓存取；发布打标签 `data/labelize/1.13.0`。没装时 render 返回 `gear.data_missing`，生成照常。
+- 加载单位只有 `labelize`（编译 `labelize.wasm`），经 gearkit 的 WebAssembly 池编译与运行：实例最多 `GOMAXPROCS` 个，出错的实例丢弃；部署设了 `GEAR_WASM_CACHE`（一个只属于服务账号的目录）时，编出的机器码存在那里，重启后直接读、不再编译；请求的期限（`Gear-Timeout`）到了时，render 立刻返回 `gear.timeout`，`labelize.wasm` 里正在跑的调用在后台跑完、那个实例随后丢掉；超过期限一分钟还没跑完的调用算卡住，`/healthz` 回 503（gearkit 的 README，WebAssembly 一节）。
 - ESC/POS 由这里读（`ops/render_escpos.go`）：按 Epson 打印机的方式解释命令（代码页表、汉字模式与 UTF-8、字体、倍数、加粗、下划线、反白、对齐、1/6 英寸行距、条码、QR、光栅图、切纸），排成一张纸宽的 TSPL 标签交给 labelize：每个字符一条 `TEXT`，窄字符用点阵字体 2，宽字符用 `TSS24.BF2`（labelize 只在 TSPL 的亚洲字体里有中日韩字形），切纸处画一条虚线。
 - 已知的差距（都在 labelize 的那一侧；改进由维护者定，见“候选与选择”）：ZPL 里的中日韩文字画不出（它的 ZPL 字体没有这些字形，Labelary 也画不出字体 0 的汉字）；TSPL 的字体 0 与 *.TTF 被当成点阵字体 1 画，字号差几倍；EPL 的 `I` 代码页不认，8 位的字符丢失；24 点的东亚点阵字笔画断开；TSPL 的 Code 93 与 Codabar 不画（ESC/POS 的这两种因此也不画）；ZPL `^GS` 的 UL 与 CSA 标志不画。
 
@@ -68,7 +68,7 @@
 - 生成的四个部分（zpl、tspl、epl、escpos）用自己的实现：元素到命令是照手册逐条的映射，现成的生成库各有自己的标签模型，都不报逐项问题、不按代码页与汉字模式编码，或者要为微秒级的拼接单独起 Node.js、.NET、Python 的服务；只有自己的实现通过适配，不计时。
 - render-zpl 选 labelize，交付形态是编成 WASM 的 `labelize.wasm`（Gear 不开 cgo；原生 0.45–0.47 ms，WASM 2.17–2.19 ms，一张预览毫秒级，差的这点不影响用）。通过适配的另一个是 zebrash（Go）：每张耗时相当（2.14–2.27 ms，在两轮的波动之内），每次分配 3.8 MB 对 labelize@wasm 的 14 KB，常驻 0.2 MB 对 16.4 MB（wazero 编出的模块与实例）；但它原作者已停止维护，与 Labelary 差得更多（0.04%–2.46% 对 0.03%–1.07%），也只画 ZPL——选它就要为 TSPL、EPL 与 ESC/POS 另带 labelize，两份引擎常驻反而更多。go-zpl 与 zpl-forge 生成的标签与 Labelary 差 11.6% 与 10.5%，没通过适配。
 - render-tspl、render-epl、render-escpos 只有 labelize 一条路（ESC/POS 由自己读、排成 TSPL 再交给它），各自的差距记在 ZhijieGears/printcmd#1，留给以后的“字体与多语言排版”共用库。
-- 加载：`labelize` 单位编译 `labelize.wasm` 约 1.21 s、常驻 6.5 MB（`candidates.yaml` 的 `load`）。只生成不预览的项目在配置里写 `{"lazy": ["labelize"]}`，这笔开销推到第一次 render，生成从不碰它；要预览又在意启动的，懒加载把它移到第一次预览（那次请求多 1.2 s），或者以后用 wazero 的编译缓存省掉。
+- 加载：`labelize` 单位编译 `labelize.wasm` 约 1.21 s、常驻 6.5 MB（`candidates.yaml` 的 `load`）。只生成不预览的项目在配置里写 `{"lazy": ["labelize"]}`，这笔开销推到第一次 render，生成从不碰它；要预览又在意启动的，懒加载把它移到第一次预览（那次请求多 1.2 s），或者部署设 `GEAR_WASM_CACHE`，重启时读编好的机器码。
 
 波动：这一轮别的程序占用约 1.83 个核；两轮之间 labelize@wasm 相差约 1%，zebrash 约 6%，原生 labelize 约 5%。耗时的比较只用来确认两者相当，选择不靠它。
 

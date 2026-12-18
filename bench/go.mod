@@ -1,13 +1,13 @@
 module github.com/ZhijieGears/printcmd/bench
 
-go 1.27.4
+go 1.27.5
 
 replace github.com/ZhijieGears/printcmd => ../
 
 require (
 	github.com/StirlingMarketingGroup/go-zpl v0.2.0
 	github.com/ZhijieGears/devkit/go v0.16.0
-	github.com/ZhijieGears/gearkit/go v0.5.1
+	github.com/ZhijieGears/gearkit/go v0.9.0
 	github.com/ZhijieGears/printcmd v0.0.0
 	github.com/ingridhq/zebrash v1.38.0
 )
@@ -41,9 +41,9 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.28.0 // indirect
-	golang.org/x/exp v0.0.0-20230725093048-515e97ebf090 // indirect
+	golang.org/x/exp v0.0.0-20261109185158-a52e3aef5920 // indirect
 	golang.org/x/image v0.41.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect

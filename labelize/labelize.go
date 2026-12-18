@@ -1,5 +1,5 @@
 // Package labelize runs labelize.wasm, labelize 1.13.0 built for WebAssembly by data/labelize/build.sh with the glue
-// of data/labelize/src/lib.rs, through wasmpool.
+// of data/labelize/src/lib.rs, through gearkit's wasmpool.
 package labelize
 
 import (
@@ -8,7 +8,7 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"github.com/ZhijieGears/printcmd/wasmpool"
+	"github.com/ZhijieGears/gearkit/go/wasmpool"
 )
 
 type Language int
@@ -33,6 +33,8 @@ func New(wasm []byte, instances int) (*Renderer, error) {
 	}
 	return &Renderer{pool: p}, nil
 }
+
+func (r *Renderer) Close(ctx context.Context) error { return r.pool.Close(ctx) }
 
 func (r *Renderer) Render(ctx context.Context, lang Language, data []byte, dpmm, width, height int) ([][]byte, error) {
 	if lang == ZPL {
@@ -74,5 +76,8 @@ func (r *Renderer) Render(ctx context.Context, lang Language, data []byte, dpmm,
 		}
 		return nil
 	})
-	return pages, err
+	if err != nil {
+		return nil, err
+	}
+	return pages, nil
 }

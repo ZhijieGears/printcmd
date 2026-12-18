@@ -1,5 +1,5 @@
 // Package labelizewasm renders with the Gear: labelize 1.13.0 built for WebAssembly (labelize.wasm, the file gear.yaml lists),
-// run by wazero through ops.Render.
+// run by gearkit's wasmpool through ops.Render.
 package labelizewasm
 
 import (
