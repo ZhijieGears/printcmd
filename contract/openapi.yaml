@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: printcmd
-  version: 0.1.0
+  version: 0.2.0
   description: |
     Printer command languages: writes labels in ZPL II, TSPL/TSPL2 and EPL2 and receipts in ESC/POS from one
     description of what to print, and draws command data in those languages as images for a print preview.
